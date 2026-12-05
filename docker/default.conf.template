@@ -4,6 +4,11 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    # アクセスログは書かない。nginx:alpine の既定では標準出力に書かれ、利用者の IP・User-Agent・
+    # Referer と、共有するテキストを含む URL がコンテナのログに残る。アクセスの記録は手前の
+    # リバースプロキシが持っているので、ここで重ねて持たない。エラーログ（標準エラー出力）は残す
+    access_log off;
+
     # gzip 圧縮
     gzip on;
     gzip_vary on;
