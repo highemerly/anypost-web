@@ -116,11 +116,12 @@
       "steps": {
         "step1": "1. Open the button above on your iPhone or iPad and tap \"Add Shortcut\". That's all the setup.",
         "step2": "2. On the page you want to share, tap the share button and choose \"anypostで共有\".",
-        "step3": "3. Enter the server you post to, and its post screen opens."
+        "step3": "3. Enter the server you post to, and its post screen opens. From the second time on, the last server is filled in."
       },
       "notes": {
-        "login": "The post screen opens in Safari. If you are not signed in to your server in Safari, you need to sign in the first time.",
-        "title": "When you share from Safari, the page title is added to the post text. Other apps may not pass the title."
+        "requirement": "Requires iOS / iPadOS 27 or later.",
+        "login": "The post screen opens in your default browser (usually Safari). If you are not signed in to your server there, you need to sign in the first time.",
+        "title": "The page title is added to the post text. When you share from an app other than Safari (such as Chrome), the shortcut loads the page to get its title, so iOS asks whether to allow the connection the first time for each site."
       }
     },
     "browser": {
