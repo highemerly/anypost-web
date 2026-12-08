@@ -21,6 +21,35 @@ test('auto-redirects to the Mastodon share page', async ({ page, request }) => {
   expect(received).toContainEqual({ method: 'GET', url: '/api/v2/instances/mastodon.example' })
 })
 
+// スマホのキーボードは先頭を大文字にする。サーバー名は大文字・小文字を区別せず、小文字にそろえて
+// API に問い合わせ、共有先の URL を作り、記憶すること
+test('lowercases a capitalized server name', async ({ page, request }) => {
+  const navigation = page.waitForRequest(
+    (r) => r.isNavigationRequest() && new URL(r.url()).hostname === 'mastodon.example'
+  )
+  await page.goto('/share?i=Mastodon.Example&t=Hello&a=1')
+
+  const url = new URL((await navigation).url())
+  // 移り先（mastodon.example）は存在せず、遅れて届くエラーの画面が次の goto を割り込むので、すぐに戻る
+  await page.goto('/share')
+  expect(`${url.origin}${url.pathname}`).toBe('https://mastodon.example/share')
+  await expect(page.locator('option', { hasText: 'mastodon.example (previously used)' })).toBeAttached()
+
+  const received = await (await request.get(`${FAKE_API}/__requests`)).json()
+  expect(received).toContainEqual({ method: 'GET', url: '/api/v2/instances/mastodon.example' })
+  expect(received).not.toContainEqual({ method: 'GET', url: '/api/v2/instances/Mastodon.Example' })
+})
+
+// サーバー名の入力欄で、スマホのキーボードが先頭の大文字化・自動修正をしないこと
+test('server name input turns off phone keyboard corrections', async ({ page }) => {
+  await page.goto('/share')
+  const input = page.locator('#instance-name')
+  await expect(input).toHaveAttribute('autocapitalize', 'off')
+  await expect(input).toHaveAttribute('autocorrect', 'off')
+  await expect(input).toHaveAttribute('spellcheck', 'false')
+  await expect(input).toHaveAttribute('inputmode', 'url')
+})
+
 // 共有先ごとの URL の組み立て。本文の欄しかない共有先へは、URL を本文の後ろに付けて渡す
 const SHARE = 't=Hello%20AnyPost&s=https://example.com/&a=1'
 const REDIRECTS = [

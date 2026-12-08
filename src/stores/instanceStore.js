@@ -434,8 +434,11 @@ export const useInstanceStore = defineStore('instance', {
         return null
       }
 
-      // Clean instance name
+      // Clean instance name. Host names are case-insensitive, and phone keyboards capitalize the
+      // first letter: lowercase so "Mastodon.social" hits the same cache, API lookup and share URL
       const cleanInstanceName = instanceName
+        .trim()
+        .toLowerCase()
         .replace(/^https?:\/\//, '')
         .replace(/\/$/, '')
 

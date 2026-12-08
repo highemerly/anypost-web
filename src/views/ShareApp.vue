@@ -135,11 +135,22 @@
               <option value="facebook.com">facebook.com (Facebook)</option>
             </select>
 
-            <!-- Manual Input -->
+            <!--
+              Manual Input. Phone keyboards capitalize the first letter and autocorrect words
+              ("Mastodon.social", "misskey.io" -> "missed.io"), so turn those off and ask for the
+              URL keyboard (it has "." and "/"). type stays "text": type="url" would make the form
+              reject a bare host name like mastodon.social.
+            -->
             <input
               id="instance-name"
               v-model="formData.instanceName"
               type="text"
+              inputmode="url"
+              autocapitalize="off"
+              autocorrect="off"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="go"
               :placeholder="dynamicPlaceholder"
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               :class="{ 'pr-10': instanceInfo && instanceInfo.type !== 'unknown' }"
@@ -594,8 +605,8 @@ const handleSubmit = (openInNewTab = true) => {
     return
   }
 
-  // サーバー履歴を保存
-  saveServerToHistory(formData.instanceName)
+  // サーバー履歴を保存（入力のままではなく、正規化した名前。大文字で入れても同じ候補になる）
+  saveServerToHistory(instanceInfo.value.name)
 
   const shareUrl = instanceStore.generateShareUrl(
     instanceInfo.value.name,
