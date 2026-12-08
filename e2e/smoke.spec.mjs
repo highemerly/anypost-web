@@ -73,3 +73,30 @@ test('howto links to the iOS shortcut', async ({ page }) => {
   await expect(link).toHaveAttribute('href', /^https:\/\/www\.icloud\.com\/shortcuts\/[0-9a-f]{32}$/)
   await expect(link).toHaveAttribute('target', '_blank')
 })
+
+// PWA の manifest が manifest の型で返り、Android の共有メニューに出るための share_target を持つこと。
+// index.html から参照しているアイコン・OG 画像が実在すること（以前はファイルが無く 404 だった）
+test('manifest and icons are served', async ({ page, request }) => {
+  const res = await request.get('/manifest.webmanifest')
+  expect(res.status()).toBe(200)
+  expect(res.headers()['content-type']).toContain('application/manifest+json')
+  const manifest = await res.json()
+  expect(manifest.share_target).toEqual({
+    action: '/share',
+    method: 'GET',
+    enctype: 'application/x-www-form-urlencoded',
+    params: { title: 'title', text: 'text', url: 'url' }
+  })
+
+  await page.goto('/')
+  const head = await page.evaluate(() => [
+    ...[...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')].map((l) => l.getAttribute('href')),
+    ...[...document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')].map((m) => new URL(m.content).pathname)
+  ])
+  const paths = [...new Set([...head, ...manifest.icons.map((i) => i.src)])]
+  expect(paths.length).toBeGreaterThanOrEqual(7)
+  for (const path of paths) {
+    const r = await request.get(path)
+    expect(r.status(), path).toBe(200)
+  }
+})

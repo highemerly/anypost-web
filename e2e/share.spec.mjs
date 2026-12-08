@@ -177,3 +177,34 @@ test('shows supported services in a dialog, with a link to the full page', async
   await dialog.getByRole('link', { name: 'See more' }).click()
   await expect(page).toHaveURL(/\/services$/)
 })
+
+// Android の共有メニュー（share_target）から来たとき。アプリによって URL が text に入ってくるので、
+// URL を URL の欄へ、残りの文（無ければ title）を本文へ振り分けること
+const SHARE_TARGET = [
+  {
+    name: 'Chrome (title, URL in text)',
+    query: 'title=Example%20Page&text=https%3A%2F%2Fexample.com%2Fa',
+    text: 'Example Page',
+    url: 'https://example.com/a'
+  },
+  {
+    name: 'text with a URL at the end',
+    query: 'text=Look%20at%20this%20https%3A%2F%2Fexample.com%2Fb',
+    text: 'Look at this',
+    url: 'https://example.com/b'
+  },
+  {
+    name: 'url parameter',
+    query: 'title=Example%20Page&text=Nice&url=https%3A%2F%2Fexample.com%2Fc',
+    text: 'Nice',
+    url: 'https://example.com/c'
+  }
+]
+
+for (const { name, query, text, url } of SHARE_TARGET) {
+  test(`fills the form from the share menu: ${name}`, async ({ page }) => {
+    await page.goto(`/share?${query}`)
+    await expect(page.locator('#post-text')).toHaveValue(text)
+    await expect(page.locator('#post-url')).toHaveValue(url)
+  })
+}

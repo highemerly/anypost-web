@@ -109,6 +109,15 @@
   "howto": {
     "title": "How to Use",
     "description": "Ways to use AnyPost.dev",
+    "android": {
+      "title": "Use from the Share Menu on Android",
+      "description": "Add AnyPost to your Home screen (install it), and it shows up in the share menu of Chrome and other apps.",
+      "steps": {
+        "step1": "1. Open this site in Chrome on Android and choose \"Add to Home screen\" or \"Install app\" from the menu (︙). That's all the setup.",
+        "step2": "2. In the page or app you want to share from, tap the share button and choose \"AnyPost\".",
+        "step3": "3. The share screen opens: pick your server and post. The server you used last time is remembered."
+      }
+    },
     "ios": {
       "title": "Use from the Share Button on iPhone / iPad",
       "description": "Add the shortcut, and you can share the page you are viewing to AnyPost from the share button in Safari and other apps.",
