@@ -64,3 +64,12 @@ test('/license redirects to the license section of /services', async ({ page }) 
   await expect(page).toHaveURL(/\/services#license$/)
   await expect(page.locator('#license')).toBeVisible()
 })
+
+// 使い方のページに、iPhone・iPad 向けのショートカット（iCloud のリンク）への案内があること。
+// リンクを開くまでは iCloud へリクエストを出さない（上の「外へリクエストを出さない」と両立する）
+test('howto links to the iOS shortcut', async ({ page }) => {
+  await page.goto('/howto')
+  const link = page.getByRole('link', { name: 'Add the Shortcut' })
+  await expect(link).toHaveAttribute('href', /^https:\/\/www\.icloud\.com\/shortcuts\/[0-9a-f]{32}$/)
+  await expect(link).toHaveAttribute('target', '_blank')
+})

@@ -147,6 +147,51 @@
         </div>
       </div>
 
+      <!--
+        iPhone / iPad: a shortcut in the Shortcuts app shows up in the share sheet. Safari has no
+        Web Share Target, so this is the way to share from the share button on iOS. The shortcut
+        lives in iCloud (made on an iPhone, not kept in this repository); it opens
+        /share?i=<server>&s=<url>&t=<page title>&a=1.
+      -->
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="flex items-center mb-6">
+          <div class="shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-gray-800 text-white">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+          </div>
+          <h2 class="ml-4 text-xl font-bold text-gray-900">
+            {{ $t('howto.ios.title') }}
+          </h2>
+        </div>
+
+        <p class="text-gray-600 mb-6">
+          {{ $t('howto.ios.description') }}
+        </p>
+
+        <a
+          :href="IOS_SHORTCUT_URL"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-6 py-3 mb-6 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+        >
+          {{ $t('howto.ios.addButton') }}
+        </a>
+
+        <div class="text-sm text-gray-600">
+          <p class="mb-2">{{ $t('howto.ios.steps.step1') }}</p>
+          <p class="mb-2">{{ $t('howto.ios.steps.step2') }}</p>
+          <p>{{ $t('howto.ios.steps.step3') }}</p>
+        </div>
+
+        <ul class="mt-6 list-disc pl-5 space-y-1 text-sm text-gray-500">
+          <li>{{ $t('howto.ios.notes.login') }}</li>
+          <li>{{ $t('howto.ios.notes.title') }}</li>
+        </ul>
+      </div>
+
       <!-- Website Integration - Simple -->
       <div class="bg-white rounded-lg shadow-lg p-8">
         <div class="flex items-center mb-6">
@@ -319,6 +364,9 @@ import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t: $t } = useI18n()
+
+// iCloud link to the "anypostで共有" shortcut. Re-sharing an edited shortcut gives a new link.
+const IOS_SHORTCUT_URL = 'https://www.icloud.com/shortcuts/2c72b08248294607974e4e619b806c48'
 
 const currentHost = computed(() => {
   return window.location.host === 'localhost:8080' ? 'http://localhost:8080' : 'https://anypost.dev'
