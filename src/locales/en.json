@@ -108,7 +108,21 @@
   },
   "howto": {
     "title": "How to Use",
-    "description": "Three ways to use AnyPost.dev",
+    "description": "Ways to use AnyPost.dev",
+    "ios": {
+      "title": "Use from the Share Button on iPhone / iPad",
+      "description": "Add the shortcut, and you can share the page you are viewing to AnyPost from the share button in Safari and other apps.",
+      "addButton": "Add the Shortcut",
+      "steps": {
+        "step1": "1. Open the button above on your iPhone or iPad and tap \"Add Shortcut\". That's all the setup.",
+        "step2": "2. On the page you want to share, tap the share button and choose \"anypostで共有\".",
+        "step3": "3. Enter the server you post to, and its post screen opens."
+      },
+      "notes": {
+        "login": "The post screen opens in Safari. If you are not signed in to your server in Safari, you need to sign in the first time.",
+        "title": "When you share from Safari, the page title is added to the post text. Other apps may not pass the title."
+      }
+    },
     "browser": {
       "title": "Use in Browser",
       "or": "OR",
