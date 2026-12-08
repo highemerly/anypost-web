@@ -192,6 +192,36 @@
         </ul>
       </div>
 
+      <!--
+        Android: once AnyPost is installed from Chrome ("Add to Home screen" / "Install app"), the
+        share_target in public/manifest.webmanifest puts it in the share menu. Shares open
+        /share?title=&text=&url= (ShareApp.vue sorts them into the text and URL fields).
+      -->
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="flex items-center mb-6">
+          <div class="shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-emerald-600 text-white">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+          </div>
+          <h2 class="ml-4 text-xl font-bold text-gray-900">
+            {{ $t('howto.android.title') }}
+          </h2>
+        </div>
+
+        <p class="text-gray-600 mb-6">
+          {{ $t('howto.android.description') }}
+        </p>
+
+        <div class="text-sm text-gray-600">
+          <p class="mb-2">{{ $t('howto.android.steps.step1') }}</p>
+          <p class="mb-2">{{ $t('howto.android.steps.step2') }}</p>
+          <p>{{ $t('howto.android.steps.step3') }}</p>
+        </div>
+      </div>
+
       <!-- Website Integration - Simple -->
       <div class="bg-white rounded-lg shadow-lg p-8">
         <div class="flex items-center mb-6">

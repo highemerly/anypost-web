@@ -34,6 +34,15 @@ server {
         return 404;
     }
 
+    # PWA の manifest（Android の共有メニューに出すための share_target を含む）。nginx の mime.types に
+    # webmanifest が無く application/octet-stream になるので、型をここで決める。中身を変えたらすぐ
+    # 届くように、長いキャッシュはかけない（下の静的アセットの正規表現にも当たらない）
+    location = /manifest.webmanifest {
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
     # Vue Router のための SPA 設定
     location / {
         try_files $uri $uri/ /index.html;

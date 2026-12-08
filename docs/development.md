@@ -141,6 +141,38 @@ Dependency Dashboard の「Pending Approval」にメジャーが溜まる。着�
 - 画面の言語はブラウザの言語で決まるので、`en-US` に固定している（文言で確かめる箇所がある）
 - 手元で回す手順は [e2e/compose.yml](../e2e/compose.yml) の冒頭。初回だけ `npx playwright install chromium` が要る
 
+## アイコンと PWA
+
+`public/` のアイコンと OG 画像は、SVG から書き出したもの（仮のアイコン。ロゴを作ったら差し替える）。
+元の SVG は `public/icon.svg`（角丸。favicon にも使う）と `docs/brand/`（角の無い正方形と OG 画像）。
+
+| ファイル | 大きさ | 使うところ | 元 |
+|---|---|---|---|
+| `favicon.ico` | 16・32 | ブラウザのタブ（SVG に対応していないもの） | `icon.svg` |
+| `icon-192.png`・`icon-512.png` | 192・512 | manifest（ホーム画面・インストール） | `icon.svg` |
+| `icon-maskable-512.png` | 512 | manifest の maskable（Android が円などに切り抜く。記号は中央の円の内側に収める） | `docs/brand/icon-square.svg` |
+| `apple-touch-icon.png` | 180 | iOS のホーム画面（iOS が角を丸めるので正方形のまま） | `docs/brand/icon-square.svg` |
+| `og-image.png` | 1200×630 | リンクのプレビュー（og:image・twitter:image） | `docs/brand/og.svg` |
+
+書き出し（librsvg と ImageMagick。`brew install librsvg imagemagick`）:
+```bash
+rsvg-convert -w 192 -h 192 public/icon.svg -o public/icon-192.png
+rsvg-convert -w 512 -h 512 public/icon.svg -o public/icon-512.png
+rsvg-convert -w 512 -h 512 docs/brand/icon-square.svg -o public/icon-maskable-512.png
+rsvg-convert -w 180 -h 180 docs/brand/icon-square.svg -o public/apple-touch-icon.png
+rsvg-convert -w 1200 -h 630 docs/brand/og.svg -o public/og-image.png
+rsvg-convert -w 16 -h 16 public/icon.svg -o /tmp/f16.png && rsvg-convert -w 32 -h 32 public/icon.svg -o /tmp/f32.png
+magick /tmp/f16.png /tmp/f32.png public/favicon.ico
+```
+
+PNG は nginx が1年キャッシュさせる（`immutable`）。絵を変えるときはファイル名も変えて、`index.html` と
+`public/manifest.webmanifest` の参照を直す。manifest 自体は `no-cache`（`docker/default.conf.template`）。
+
+`public/manifest.webmanifest` の `share_target` で、インストールした AnyPost が Android の共有メニューに出る。
+共有すると `/share?title=…&text=…&url=…` が開き、`ShareApp.vue` の `fromShareTarget` が本文と URL の欄に振り分ける
+（アプリによって URL が `text` に入ってくるため）。iOS の Safari は share_target に対応していないので、
+iOS は使い方のページのショートカットで代わりにする。
+
 ## リリース
 
 本番は、Flux で同期している k8s のマニフェストのリポジトリ（非公開）が指すイメージ。版は `vX.Y.Z` のタグで決める

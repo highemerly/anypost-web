@@ -640,11 +640,31 @@ const startCountdown = () => {
   }, 1000)
 }
 
+// Android の共有メニューから渡る title・text・url を、本文（t）と URL（s）に寄せる。
+// 入れ方はアプリごとに違う: Chrome はページのタイトルを title に、URL を text に入れて url は空のことが多い。
+// ほかのアプリは「本文 https://...」をまとめて text に入れる。text の中の最初の URL を URL の欄へ移し、
+// 残りの文を本文にする（残りが空ならタイトルを本文にする）
+const URL_IN_TEXT = /https?:\/\/\S+/
+const fromShareTarget = (params) => {
+  const str = (v) => (typeof v === 'string' ? v.trim() : '')
+  const title = str(params.title)
+  let text = str(params.text)
+  let url = str(params.url)
+  if (!url) {
+    url = text.match(URL_IN_TEXT)?.[0] || ''
+  }
+  if (url) {
+    text = text.replace(url, '').trim()
+  }
+  return { text: text || title, url }
+}
+
 const parseQueryParams = () => {
   const params = route.query
 
   // クエリパラメータが存在するかチェック
-  const hasParams = !!(params.i || params.t || params.s || params.v || params.h || params.a)
+  const hasParams = !!(params.i || params.t || params.s || params.v || params.h || params.a ||
+    params.title || params.text || params.url)
   hasQueryParams.value = hasParams
 
   // デバッグ用ログ
@@ -676,6 +696,13 @@ const parseQueryParams = () => {
     const decoded = typeof params.h === 'string' ? decodeURIComponent(params.h) : params.h
     formData.hashtag = decoded
     console.log('Hashtag set to:', formData.hashtag)
+  }
+
+  // Android の共有メニュー（manifest.webmanifest の share_target）から来たとき。t・s が無いときだけ使う
+  if (!params.t && !params.s && (params.title || params.text || params.url)) {
+    const shared = fromShareTarget(params)
+    formData.text = shared.text
+    formData.url = shared.url
   }
 
   // Auto-redirect functionality

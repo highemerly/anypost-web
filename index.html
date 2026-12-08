@@ -24,15 +24,27 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://anypost.dev">
     
+    <meta property="og:image" content="https://anypost.dev/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AnyPost - Social Media Sharing Tool">
     <meta name="twitter:description" content="Easily share content to various social media platforms">
-    
+    <meta name="twitter:image" content="https://anypost.dev/og-image.png">
+
     <!--
-      No og:image, twitter:image or favicon links: those files were never in public/, so browsers and
-      link-preview fetchers only got 404s. Put an image in public/ before linking it here.
+      Icons and the PWA manifest. The images are in public/ (sources and how to regenerate them:
+      docs/development.md). The manifest makes AnyPost installable ("Add to Home screen"), and on
+      Android the installed app shows up in the share menu (share_target -> /share).
+      theme-color matches the white header.
     -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#ffffff">
 
     <title>AnyPost - Social Media Sharing Tool</title>
   </head>
