@@ -208,3 +208,25 @@ for (const { name, query, text, url } of SHARE_TARGET) {
     await expect(page.locator('#post-url')).toHaveValue(url)
   })
 }
+// 「ほかのアプリで共有」は、Web Share API がある端末で本文か URL があるときだけ出て、
+// 押すと本文と URL を OS の共有シート（navigator.share）に渡すこと
+test('shares the text and URL with other apps via the share sheet', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__shared = []
+    Navigator.prototype.share = async function (data) { window.__shared.push(data) }
+  })
+  await page.goto('/share?t=Hello%20AnyPost&s=https://example.com/')
+  await page.getByRole('button', { name: 'Share with other apps' }).click()
+  expect(await page.evaluate(() => window.__shared)).toEqual([{ text: 'Hello AnyPost', url: 'https://example.com/' }])
+})
+
+test('hides "share with other apps" without the Web Share API or anything to share', async ({ page }) => {
+  await page.addInitScript(() => { Navigator.prototype.share = async () => {} })
+  await page.goto('/share')
+  await expect(page.getByRole('button', { name: 'Share with other apps' })).toHaveCount(0)
+
+  await page.addInitScript(() => { delete Navigator.prototype.share })
+  await page.goto('/share?t=Hello%20AnyPost')
+  await expect(page.locator('#post-text')).toHaveValue('Hello AnyPost')
+  await expect(page.getByRole('button', { name: 'Share with other apps' })).toHaveCount(0)
+})

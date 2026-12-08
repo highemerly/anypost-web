@@ -284,6 +284,22 @@
           </button>
         </div>
 
+        <!--
+          Hand the text and URL to the OS share sheet (Web Share API), for apps AnyPost has no share
+          page for. Only where the browser has navigator.share (phones, Safari, Chrome on Windows /
+          ChromeOS) and there is something to share.
+        -->
+        <div v-if="canShareNatively && (formData.text.trim() || formData.url.trim())">
+          <button
+            type="button"
+            class="w-full flex justify-center items-center py-3 px-6 border border-gray-300 rounded-lg text-base font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+            @click="shareWithOtherApps"
+          >
+            <ArrowUpOnSquareIcon class="h-5 w-5 mr-2" aria-hidden="true" />
+            {{ $t('share.shareWithOtherApps') }}
+          </button>
+        </div>
+
         <!-- Removed duplicate error displays - now unified above -->
       </form>
     </div>
@@ -308,6 +324,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useInstanceStore } from '@/stores/instanceStore'
 import SupportedServicesDialog from '@/components/SupportedServicesDialog.vue'
+import { ArrowUpOnSquareIcon } from '@heroicons/vue/24/outline'
 
 // Configuration constants
 const DEBOUNCE_DELAY = 900 // ms
@@ -594,6 +611,23 @@ const handleInstanceChange = () => {
 
 const handleImageError = (event) => {
   event.target.style.display = 'none'
+}
+
+// Web Share API（OS の共有シート）。無いブラウザ（Firefox のデスクトップ版など）ではボタンを出さない
+const canShareNatively = typeof navigator.share === 'function'
+
+const shareWithOtherApps = async () => {
+  const data = {}
+  if (formData.text.trim()) data.text = formData.text.trim()
+  if (formData.url.trim()) data.url = formData.url.trim()
+  try {
+    await navigator.share(data)
+  } catch (error) {
+    // AbortError: 共有シートを閉じただけ
+    if (error.name !== 'AbortError') {
+      console.error('Share failed:', error)
+    }
+  }
 }
 
 const handleSubmit = (openInNewTab = true) => {
