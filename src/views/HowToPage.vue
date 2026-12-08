@@ -151,7 +151,8 @@
         iPhone / iPad: a shortcut in the Shortcuts app shows up in the share sheet. Safari has no
         Web Share Target, so this is the way to share from the share button on iOS. The shortcut
         lives in iCloud (made on an iPhone, not kept in this repository); it opens
-        /share?i=<server>&s=<url>&t=<page title>&a=1.
+        /share?i=<server>&s=<url>&t=<page title>&a=1. It remembers the last server with the
+        storage actions that came in iOS 27, so it needs iOS 27 or later.
       -->
       <div class="bg-white rounded-lg shadow-lg p-8">
         <div class="flex items-center mb-6">
@@ -187,6 +188,7 @@
         </div>
 
         <ul class="mt-6 list-disc pl-5 space-y-1 text-sm text-gray-500">
+          <li>{{ $t('howto.ios.notes.requirement') }}</li>
           <li>{{ $t('howto.ios.notes.login') }}</li>
           <li>{{ $t('howto.ios.notes.title') }}</li>
         </ul>
@@ -366,7 +368,7 @@ import { useI18n } from 'vue-i18n'
 const { t: $t } = useI18n()
 
 // iCloud link to the "anypostで共有" shortcut. Re-sharing an edited shortcut gives a new link.
-const IOS_SHORTCUT_URL = 'https://www.icloud.com/shortcuts/2c72b08248294607974e4e619b806c48'
+const IOS_SHORTCUT_URL = 'https://www.icloud.com/shortcuts/1ae839cade674edeb682ea3cc04c317c'
 
 const currentHost = computed(() => {
   return window.location.host === 'localhost:8080' ? 'http://localhost:8080' : 'https://anypost.dev'
