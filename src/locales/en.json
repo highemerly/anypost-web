@@ -121,7 +121,7 @@
       "notes": {
         "requirement": "Requires iOS / iPadOS 27 or later.",
         "login": "The post screen opens in your default browser (usually Safari). If you are not signed in to your server there, you need to sign in the first time.",
-        "title": "When you share from Safari, the page title is added to the post text. Other apps may not pass the title."
+        "title": "The page title is added to the post text. When you share from an app other than Safari (such as Chrome), the shortcut loads the page to get its title, so iOS asks whether to allow the connection the first time for each site."
       }
     },
     "browser": {

@@ -152,7 +152,9 @@
         Web Share Target, so this is the way to share from the share button on iOS. The shortcut
         lives in iCloud (made on an iPhone, not kept in this repository); it opens
         /share?i=<server>&s=<url>&t=<page title>&a=1. It remembers the last server with the
-        storage actions that came in iOS 27, so it needs iOS 27 or later.
+        storage actions that came in iOS 27, so it needs iOS 27 or later. The page title comes from
+        Safari's web page; other apps (Chrome) pass only the URL, so the shortcut loads the page to
+        read its title, and iOS asks once per site whether to allow that.
       -->
       <div class="bg-white rounded-lg shadow-lg p-8">
         <div class="flex items-center mb-6">
@@ -368,7 +370,7 @@ import { useI18n } from 'vue-i18n'
 const { t: $t } = useI18n()
 
 // iCloud link to the "anypostで共有" shortcut. Re-sharing an edited shortcut gives a new link.
-const IOS_SHORTCUT_URL = 'https://www.icloud.com/shortcuts/1ae839cade674edeb682ea3cc04c317c'
+const IOS_SHORTCUT_URL = 'https://www.icloud.com/shortcuts/27cd21046ceb49feb1dad76de2a404cc'
 
 const currentHost = computed(() => {
   return window.location.host === 'localhost:8080' ? 'http://localhost:8080' : 'https://anypost.dev'
