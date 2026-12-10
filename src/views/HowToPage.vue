@@ -205,6 +205,18 @@
             <div role="radiogroup" :aria-label="$t('howto.website.designSelection')" class="space-y-4">
               <div v-for="group in DESIGN_GROUPS" :key="group.key">
                 <p class="mb-2 text-xs font-medium text-gray-500">{{ $t(`howto.website.groups.${group.key}`) }}</p>
+                <!-- The logos are other services' trademarks: say what they may be used for -->
+                <i18n-t
+                  v-if="group.key === 'logos'"
+                  keypath="howto.website.logosNote"
+                  tag="p"
+                  class="-mt-1 mb-2 text-xs text-gray-500"
+                  scope="global"
+                >
+                  <template #link>
+                    <router-link to="/services#license" class="text-blue-600 underline underline-offset-2 hover:text-blue-800">{{ $t('services.license.title') }}</router-link>
+                  </template>
+                </i18n-t>
                 <div class="grid grid-cols-1 gap-2">
                   <!--
                     One box per design. The top is the radio (name and preview); the selected design's
@@ -504,18 +516,21 @@ const DESIGNS = {
     const icons = iconSvgs(keys, 13, '#ffffff')
     return `<div style="background: #1a202c; min-width: 100px; white-space: nowrap; height: 44px; display: inline-block; padding: 4px 4px; margin: 4px 6px; border-radius: 8px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%;"><div style="font-size: 11px; font-weight: 600; margin-bottom: 2px;">${label}</div><div style="display: flex; align-items: center; justify-content: center; gap: 5px;">${icons}<span style="font-size: 13px; font-weight: 700; color: #ffffff; margin-left: 1px;">+</span></div></a></div>`
   },
-  // A share icon and then the service icons, in one row, with no text
+  // A share icon and then the service icons, in one row, with no text. No min-width: as wide as the
+  // icons, so a bar with two icons is short
   iconBar: (host, label, keys) => {
     const icons = iconSvgs(keys, 14, '#ffffff')
-    return `<div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-width: 222px; white-space: nowrap; height: 38px; display: inline-block; padding: 4px 12px; margin: 4px 6px; border-radius: 20px; text-align: center; box-shadow: 0 3px 12px rgba(240, 147, 251, 0.4); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%;"><svg width="14" height="14" fill="none" stroke="#ffffff" viewBox="0 0 24 24" style="vertical-align: middle;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>${icons}</a></div>`
+    return `<div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); white-space: nowrap; height: 38px; display: inline-block; padding: 4px 24px; margin: 4px 6px; border-radius: 20px; text-align: center; box-shadow: 0 3px 12px rgba(240, 147, 251, 0.4); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%;"><svg width="14" height="14" fill="none" stroke="#ffffff" viewBox="0 0 24 24" style="vertical-align: middle;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>${icons}</a></div>`
   }
 }
 
 // Picked icons. Light and dark share one list; the bar has its own.
 const ICON_LIST_OF = { iconsLight: 'icons', iconsDark: 'icons', iconBar: 'iconBar' }
+// Not Facebook, WhatsApp or LINE by default: their brand rules forbid recoloring their logos, and
+// these buttons draw every logo in one color. They stay in the choices.
 const pickedIcons = ref({
   icons: ['mastodon', 'misskey', 'pleroma'],
-  iconBar: ['x', 'mastodon', 'facebook', 'bluesky', 'threads', 'whatsapp']
+  iconBar: ['x', 'mastodon', 'misskey', 'bluesky', 'threads', 'telegram']
 })
 
 // Tap to add one at the end, tap again to take it off (at least one stays)
@@ -526,10 +541,18 @@ const togglePickedIcon = (list, key) => {
   else if (keys.length > 1) keys.splice(i, 1)
 }
 
+// Credits for the picked logos that need one (see shareButtonIcons.js), as HTML comments before the button
+const ICON_CREDITS = Object.fromEntries(SHARE_BUTTON_ICONS.filter((icon) => icon.credit).map((icon) => [icon.key, icon.credit]))
+const creditComments = (keys) =>
+  keys
+    .filter((key) => ICON_CREDITS[key])
+    .map((key) => `<!-- ${ICON_CREDITS[key]} -->\n`)
+    .join('')
+
 const designCode = (key) => {
   const label = LABEL_OF[key] ? escapeHtml(labelOf(LABEL_OF[key])) : ''
-  const list = ICON_LIST_OF[key]
-  return DESIGNS[key](currentHost.value, label, list ? pickedIcons.value[list] : [])
+  const keys = ICON_LIST_OF[key] ? pickedIcons.value[ICON_LIST_OF[key]] : []
+  return creditComments(keys) + DESIGNS[key](currentHost.value, label, keys)
 }
 
 const selectedDesign = ref('standard')

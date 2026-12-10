@@ -214,6 +214,7 @@
         "names": "Where you can post (names)",
         "logos": "Where you can post (logos)"
       },
+      "logosNote": "The logos are trademarks of their services. Use them only to show where people can post. See \"{link}\" for details.",
       "designs": {
         "standard": {
           "name": "Blue"
