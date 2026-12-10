@@ -423,15 +423,6 @@ const getErrorMessage = computed(() => {
   return $t('share.unsupportedInstance')
 })
 
-// FQDN バリデーション関数
-const isValidFQDN = (hostname) => {
-  // ハンドル・プロフィールの URL などからホスト名を取り出してから見る
-  const cleaned = normalizeServerName(hostname)
-
-  // ドット（.）が1つ以上含まれているかチェック（空文字も弾かれる）
-  return cleaned.includes('.')
-}
-
 // Methods
 const getRandomServer = () => {
   const availableServers = placeholderServers.filter(server => server !== currentPlaceholder.value)
@@ -583,8 +574,10 @@ const handleInstanceChange = () => {
     const trimmedInput = formData.instanceName.trim()
 
     if (trimmedInput) {
-      // FQDN バリデーション
-      if (!isValidFQDN(trimmedInput)) {
+      // ホスト名が取り出せない（"https://" だけなど）ときは API に聞かない。
+      // ドットの有無は見ない: API は bluesky・line・reddit のような別名を受け付け
+      // （builtin_services.yml）、それ以外のドットの無い名前は unresolvable で断る
+      if (!normalizeServerName(trimmedInput)) {
         // 不正なホスト名の場合はunknownタイプとして処理
         instanceStore.currentInstance = {
           name: trimmedInput,
