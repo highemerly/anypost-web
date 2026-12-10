@@ -67,6 +67,26 @@ for (const { name, i } of SERVER_NAME_FORMS) {
   })
 }
 
+// ドットの無い別名（bluesky など）は、web で弾かずに API に聞いて、その共有先へ移ること
+test('takes a service alias without a dot', async ({ page, request }) => {
+  const navigation = page.waitForRequest(
+    (r) => r.isNavigationRequest() && new URL(r.url()).hostname === 'bsky.app'
+  )
+  await page.goto('/share?i=Bluesky&t=Hello&a=1')
+
+  const url = new URL((await navigation).url())
+  expect(`${url.origin}${url.pathname}`).toBe('https://bsky.app/intent/compose')
+
+  const received = await (await request.get(`${FAKE_API}/__requests`)).json()
+  expect(received).toContainEqual({ method: 'GET', url: '/api/v2/instances/bluesky' })
+})
+
+// 別名でないドットの無い名前は、API の unresolvable で「サーバー名が不正」と出すこと
+test('shows invalid for a name without a dot that is not an alias', async ({ page }) => {
+  await page.goto('/share?i=mastodon&a=1')
+  await expect(page.getByText('The server name you entered is invalid.')).toBeVisible()
+})
+
 // 入力欄に貼ったハンドルは、フォーカスが外れたらホスト名に書き換えて見せること
 test('rewrites a pasted handle to the server name on blur', async ({ page }) => {
   await page.goto('/share')

@@ -23,6 +23,8 @@ const KNOWN = {
 const BUILTIN = {
   'linkedin.com': { type: 'linkedin', name: 'LinkedIn' },
   'bsky.app': { type: 'bluesky', name: 'Bluesky' },
+  // ドットの無い別名
+  bluesky: { type: 'bluesky', name: 'Bluesky' },
   'wa.me': { type: 'whatsapp', name: 'WhatsApp' },
   'tumblr.com': { type: 'tumblr', name: 'Tumblr' },
   'taittsuu.com': { type: 'taittsuu', name: 'タイッツー' }
@@ -91,5 +93,7 @@ createServer((req, res) => {
     const [status, code, message] = ERRORS[name]
     return send(res, status, error(name, code, message))
   }
+  // 別名でないドットの無い名前（"mastodon"）は、本物では DNS で引けない
+  if (!name.includes('.')) return send(res, 404, error(name, 'unresolvable', 'the domain does not resolve'))
   return send(res, 404, error(name, 'not_fediverse', 'no nodeinfo; not a fediverse server'))
 }).listen(8080, '0.0.0.0')
