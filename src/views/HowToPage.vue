@@ -9,12 +9,12 @@
       steps into setup (once) and use (each time): HowToPhase.vue.
     -->
     <div class="text-center mb-5">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-foreground">
         {{ $t('howto.title') }}
       </h1>
     </div>
 
-    <div role="tablist" class="grid grid-cols-2 gap-1 p-1 mb-3 bg-gray-200 rounded-lg">
+    <div role="tablist" class="grid grid-cols-2 gap-1 p-1 mb-3 bg-track rounded-lg">
       <button
         v-for="t in TABS"
         :id="`tab-${t}`"
@@ -24,7 +24,7 @@
         :aria-selected="tab === t"
         :aria-controls="`panel-${t}`"
         class="px-2 py-2.5 rounded-md text-sm sm:text-base font-semibold transition-colors"
-        :class="tab === t ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+        :class="tab === t ? 'bg-raised text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'"
         @click="selectTab(t)"
       >
         <!-- A zero-width space in the label marks where it may wrap; each part stays whole, so a Japanese word is not cut -->
@@ -34,11 +34,11 @@
     <!-- Where you can post: a few service names in the description are the link, so it adds no line on a phone.
          A link, not a button, so that it wraps with the text. A click opens the same dialog as on the share page;
          opened in a new tab, it is the services page -->
-    <i18n-t :keypath="`howto.tabs.${tab}.description`" tag="p" class="mb-4 text-sm text-gray-500" scope="global">
+    <i18n-t :keypath="`howto.tabs.${tab}.description`" tag="p" class="mb-4 text-sm text-subtle" scope="global">
       <template #services>
         <a
           href="/services"
-          class="text-blue-600 underline underline-offset-2 hover:text-blue-800"
+          class="text-link underline underline-offset-2 hover:text-link-hover"
           aria-haspopup="dialog"
           @click.prevent="servicesDialog?.open()"
         >{{ $t('howto.tabs.servicesLink') }}</a>
@@ -52,13 +52,13 @@
       :key="t"
       role="tabpanel"
       :aria-labelledby="`tab-${t}`"
-      class="bg-white rounded-lg shadow-sm divide-y divide-gray-100"
+      class="bg-card rounded-lg shadow-sm divide-y divide-border"
     >
       <section v-for="m in METHODS[t]" :id="m.key" :key="m.key">
         <h2>
           <button
             type="button"
-            class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 transition-colors"
+            class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-muted transition-colors"
             :aria-expanded="opened === m.key"
             :aria-controls="`detail-${m.key}`"
             @click="toggle(m.key)"
@@ -68,18 +68,18 @@
             </span>
             <span class="grow min-w-0">
               <span class="flex items-center gap-2">
-                <span class="font-semibold text-gray-900">{{ $t(`howto.methods.${m.key}.title`) }}</span>
+                <span class="font-semibold text-foreground">{{ $t(`howto.methods.${m.key}.title`) }}</span>
                 <span
                   v-if="m.key === deviceMethod"
-                  class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800"
+                  class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200"
                 >
                   {{ $t('howto.thisDevice') }}
                 </span>
               </span>
-              <span class="block text-sm text-gray-500">{{ $t(`howto.methods.${m.key}.summary`) }}</span>
+              <span class="block text-sm text-subtle">{{ $t(`howto.methods.${m.key}.summary`) }}</span>
             </span>
             <ChevronDownIcon
-              class="shrink-0 h-5 w-5 text-gray-400 transition-transform"
+              class="shrink-0 h-5 w-5 text-faint transition-transform"
               :class="{ 'rotate-180': opened === m.key }"
               aria-hidden="true"
             />
@@ -97,7 +97,7 @@
             page to read its title, and iOS asks once per site whether to allow that.
           -->
           <template v-if="m.key === 'ios'">
-            <p class="text-gray-600 mb-5">{{ $t('howto.ios.description') }}</p>
+            <p class="text-muted-foreground mb-5">{{ $t('howto.ios.description') }}</p>
             <div class="space-y-6">
               <HowToPhase method="ios" phase="setup">
                 <a
@@ -108,10 +108,10 @@
                 >
                   {{ $t('howto.ios.addButton') }}
                 </a>
-                <p class="mt-2 text-sm text-gray-500">{{ $t('howto.ios.notes.requirement') }}</p>
+                <p class="mt-2 text-sm text-subtle">{{ $t('howto.ios.notes.requirement') }}</p>
               </HowToPhase>
               <HowToPhase method="ios" phase="use">
-                <ul class="mt-3 list-disc pl-5 space-y-1 text-sm text-gray-500">
+                <ul class="mt-3 list-disc pl-5 space-y-1 text-sm text-subtle">
                   <li>{{ $t('howto.ios.notes.login') }}</li>
                   <li>{{ $t('howto.ios.notes.title') }}</li>
                 </ul>
@@ -125,7 +125,7 @@
             /share?title=&text=&url= (ShareApp.vue sorts them into the text and URL fields).
           -->
           <template v-else-if="m.key === 'android'">
-            <p class="text-gray-600 mb-5">{{ $t('howto.android.description') }}</p>
+            <p class="text-muted-foreground mb-5">{{ $t('howto.android.description') }}</p>
             <div class="space-y-6">
               <HowToPhase method="android" phase="setup" />
               <HowToPhase method="android" phase="use" />
@@ -134,18 +134,18 @@
 
           <!-- One bookmarklet: with a server it skips choosing one (i=...&a=1), without it asks each time -->
           <template v-else-if="m.key === 'bookmarklet'">
-            <p class="text-gray-600 mb-5">{{ $t('howto.bookmarklet.description') }}</p>
+            <p class="text-muted-foreground mb-5">{{ $t('howto.bookmarklet.description') }}</p>
             <div class="space-y-6">
               <HowToPhase method="bookmarklet" phase="setup">
                 <template #before>
                   <div class="mb-3">
                     <div class="flex items-baseline justify-between mb-1">
-                      <label for="server-input" class="block text-sm font-medium text-gray-700">
+                      <label for="server-input" class="block text-sm font-medium text-body">
                         {{ $t('howto.bookmarklet.serverLabel') }}
                       </label>
                       <button
                         type="button"
-                        class="inline-flex items-center text-xs text-blue-600 hover:text-blue-800 hover:underline"
+                        class="inline-flex items-center text-xs text-link hover:text-link-hover hover:underline"
                         aria-haspopup="dialog"
                         @click="servicesDialog?.open()"
                       >
@@ -165,12 +165,12 @@
                       autocomplete="off"
                       spellcheck="false"
                       :placeholder="$t('howto.bookmarklet.serverPlaceholder')"
-                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      class="w-full px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     />
-                    <p class="mt-1 text-xs text-gray-500">{{ $t('howto.bookmarklet.serverHelp') }}</p>
+                    <p class="mt-1 text-xs text-subtle">{{ $t('howto.bookmarklet.serverHelp') }}</p>
                   </div>
-                  <div class="bg-gray-50 rounded-lg p-3 mb-3">
-                    <label for="bookmarklet-code" class="block text-sm font-medium text-gray-700 mb-2">
+                  <div class="bg-muted rounded-lg p-3 mb-3">
+                    <label for="bookmarklet-code" class="block text-sm font-medium text-body mb-2">
                       {{ $t('howto.bookmarklet.codeLabel') }}
                     </label>
                     <div class="relative">
@@ -179,7 +179,7 @@
                         :value="bookmarkletCode"
                         readonly
                         rows="4"
-                        class="w-full px-3 py-2 pr-20 border border-gray-300 rounded-md bg-white text-xs font-mono"
+                        class="w-full px-3 py-2 pr-20 border border-input rounded-md bg-card text-xs font-mono"
                       ></textarea>
                       <button
                         type="button"
@@ -191,30 +191,30 @@
                     </div>
                   </div>
                 </template>
-                <p class="mt-3 text-sm text-gray-500">{{ $t('howto.bookmarklet.setup.mobile') }}</p>
+                <p class="mt-3 text-sm text-subtle">{{ $t('howto.bookmarklet.setup.mobile') }}</p>
               </HowToPhase>
               <HowToPhase method="bookmarklet" phase="use">
-                <p class="mt-3 text-sm text-gray-500">{{ $t('howto.bookmarklet.use.mobile') }}</p>
+                <p class="mt-3 text-sm text-subtle">{{ $t('howto.bookmarklet.use.mobile') }}</p>
               </HowToPhase>
             </div>
           </template>
 
           <template v-else-if="m.key === 'button'">
-            <p class="text-gray-600 mb-4">{{ $t('howto.website.shareButton.description') }}</p>
+            <p class="text-muted-foreground mb-4">{{ $t('howto.website.shareButton.description') }}</p>
             <!-- A div, not a <button>: the preview contains the design's own <a> -->
             <div role="radiogroup" :aria-label="$t('howto.website.designSelection')" class="space-y-4">
               <div v-for="group in DESIGN_GROUPS" :key="group.key">
-                <p class="mb-2 text-xs font-medium text-gray-500">{{ $t(`howto.website.groups.${group.key}`) }}</p>
+                <p class="mb-2 text-xs font-medium text-subtle">{{ $t(`howto.website.groups.${group.key}`) }}</p>
                 <!-- The logos are other services' trademarks: say what they may be used for -->
                 <i18n-t
                   v-if="group.key === 'logos'"
                   keypath="howto.website.logosNote"
                   tag="p"
-                  class="-mt-1 mb-2 text-xs text-gray-500"
+                  class="-mt-1 mb-2 text-xs text-subtle"
                   scope="global"
                 >
                   <template #link>
-                    <router-link to="/services#license" class="text-blue-600 underline underline-offset-2 hover:text-blue-800">{{ $t('services.license.title') }}</router-link>
+                    <router-link to="/services#license" class="text-link underline underline-offset-2 hover:text-link-hover">{{ $t('services.license.title') }}</router-link>
                   </template>
                 </i18n-t>
                 <div class="grid grid-cols-1 gap-2">
@@ -227,21 +227,21 @@
                     v-for="key in group.designs"
                     :key="key"
                     class="border rounded-lg transition-colors"
-                    :class="selectedDesign === key ? 'border-blue-500 bg-blue-50' : 'border-gray-200'"
+                    :class="selectedDesign === key ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40' : 'border-border'"
                   >
                     <div
                       role="radio"
                       tabindex="0"
                       :aria-checked="selectedDesign === key"
                       class="p-3 rounded-lg cursor-pointer transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500"
-                      :class="{ 'hover:bg-gray-50': selectedDesign !== key }"
+                      :class="{ 'hover:bg-muted': selectedDesign !== key }"
                       @click="selectedDesign = key"
                       @keydown.enter.prevent="selectedDesign = key"
                       @keydown.space.prevent="selectedDesign = key"
                     >
                       <!-- Phones: the preview under the name (the icon bar is too wide to sit beside it) -->
                       <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-                        <p class="min-w-0 font-medium text-gray-900">{{ $t(`howto.website.designs.${key}.name`) }}</p>
+                        <p class="min-w-0 font-medium text-foreground">{{ $t(`howto.website.designs.${key}.name`) }}</p>
                         <!-- Preview only: inert so its link is neither clicked nor focused from here -->
                         <div class="shrink-0 max-w-full overflow-hidden" inert v-html="designCode(key)"></div>
                       </div>
@@ -249,19 +249,19 @@
                     <div v-if="selectedDesign === key" class="px-3 pb-3 space-y-3">
                       <!-- Every design with text: what the button says -->
                       <div v-if="LABEL_OF[key]">
-                        <label for="button-label" class="block mb-1 text-sm font-medium text-gray-700">{{ $t('howto.website.labelInput') }}</label>
+                        <label for="button-label" class="block mb-1 text-sm font-medium text-body">{{ $t('howto.website.labelInput') }}</label>
                         <input
                           id="button-label"
                           v-model="selectedLabel"
                           type="text"
                           maxlength="30"
                           autocomplete="off"
-                          class="w-full sm:w-64 px-3 py-2 bg-white border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                          class="w-full sm:w-64 px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         />
                       </div>
                       <!-- The logo designs: which service icons the button shows -->
                       <div v-if="ICON_LIST_OF[key]">
-                        <p id="icon-picker-label" class="mb-1 text-sm font-medium text-gray-700">{{ $t('howto.website.iconSelection') }}</p>
+                        <p id="icon-picker-label" class="mb-1 text-sm font-medium text-body">{{ $t('howto.website.iconSelection') }}</p>
                         <div role="group" aria-labelledby="icon-picker-label" class="flex flex-wrap gap-2">
                           <button
                             v-for="icon in SHARE_BUTTON_ICONS"
@@ -270,8 +270,8 @@
                             :aria-pressed="pickedIcons[ICON_LIST_OF[key]].includes(icon.key)"
                             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-sm transition-colors"
                             :class="pickedIcons[ICON_LIST_OF[key]].includes(icon.key)
-                              ? 'border-blue-500 bg-blue-100 text-blue-800'
-                              : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'"
+                              ? 'border-blue-500 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200'
+                              : 'border-input bg-card text-muted-foreground hover:bg-muted'"
                             @click="togglePickedIcon(ICON_LIST_OF[key], icon.key)"
                           >
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path :d="icon.path" /></svg>
@@ -280,7 +280,7 @@
                         </div>
                       </div>
                       <div>
-                        <label for="button-code" class="block mb-1 text-sm font-medium text-gray-700">
+                        <label for="button-code" class="block mb-1 text-sm font-medium text-body">
                           {{ $t('howto.website.shareButton.codeLabel') }}
                         </label>
                         <div class="relative">
@@ -289,7 +289,7 @@
                             :value="currentShareButtonCode"
                             readonly
                             rows="5"
-                            class="w-full px-3 py-2 pr-20 border border-gray-300 rounded-md bg-white text-xs font-mono"
+                            class="w-full px-3 py-2 pr-20 border border-input rounded-md bg-card text-xs font-mono"
                           ></textarea>
                           <button
                             type="button"
@@ -308,31 +308,31 @@
           </template>
 
           <template v-else-if="m.key === 'link'">
-            <p class="text-gray-600 mb-4">{{ $t('howto.developer.description') }}</p>
+            <p class="text-muted-foreground mb-4">{{ $t('howto.developer.description') }}</p>
             <div class="overflow-x-auto mb-4">
-              <table class="min-w-full divide-y divide-gray-200 text-sm">
-                <thead class="bg-gray-50">
+              <table class="min-w-full divide-y divide-border text-sm">
+                <thead class="bg-muted">
                   <tr>
-                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500">{{ $t('howto.developer.table.parameter') }}</th>
-                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500">{{ $t('howto.developer.table.description') }}</th>
-                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500">{{ $t('howto.developer.table.example') }}</th>
+                    <th class="px-3 py-2 text-left text-xs font-medium text-subtle">{{ $t('howto.developer.table.parameter') }}</th>
+                    <th class="px-3 py-2 text-left text-xs font-medium text-subtle">{{ $t('howto.developer.table.description') }}</th>
+                    <th class="px-3 py-2 text-left text-xs font-medium text-subtle">{{ $t('howto.developer.table.example') }}</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-200">
+                <tbody class="divide-y divide-border">
                   <tr v-for="param in queryParameters" :key="param.name">
-                    <td class="px-3 py-2 font-mono text-gray-900">{{ param.name }}</td>
-                    <td class="px-3 py-2 text-gray-600">{{ $t(`howto.developer.parameters.${param.key}`) }}</td>
-                    <td class="px-3 py-2 font-mono text-gray-500 whitespace-nowrap">{{ param.example }}</td>
+                    <td class="px-3 py-2 font-mono text-foreground">{{ param.name }}</td>
+                    <td class="px-3 py-2 text-muted-foreground">{{ $t(`howto.developer.parameters.${param.key}`) }}</td>
+                    <td class="px-3 py-2 font-mono text-subtle whitespace-nowrap">{{ param.example }}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <h3 class="text-sm font-semibold text-gray-800 mb-2">{{ $t('howto.developer.samples.title') }}</h3>
+            <h3 class="text-sm font-semibold text-foreground mb-2">{{ $t('howto.developer.samples.title') }}</h3>
             <div class="space-y-3 mb-4">
               <div v-for="sample in sampleUrls" :key="sample.url">
-                <p class="text-sm text-gray-700 mb-1">{{ sample.title }}</p>
+                <p class="text-sm text-body mb-1">{{ sample.title }}</p>
                 <div class="relative">
-                  <code class="block p-3 pr-20 bg-gray-50 border border-gray-200 rounded-sm text-xs break-all">{{ sample.url }}</code>
+                  <code class="block p-3 pr-20 bg-muted border border-border rounded-sm text-xs break-all">{{ sample.url }}</code>
                   <button
                     type="button"
                     class="absolute top-2 right-2 px-2 py-1 text-xs bg-blue-600 text-white rounded-sm hover:bg-blue-700 transition-colors"
@@ -343,9 +343,9 @@
                 </div>
               </div>
             </div>
-            <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
-              <h3 class="text-sm font-semibold text-blue-900 mb-2">{{ $t('howto.developer.notes.title') }}</h3>
-              <ul class="text-sm text-blue-800 space-y-1">
+            <div class="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-lg p-3">
+              <h3 class="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">{{ $t('howto.developer.notes.title') }}</h3>
+              <ul class="text-sm text-blue-800 dark:text-blue-200 space-y-1">
                 <li>{{ $t('howto.developer.notes.optional') }}</li>
                 <li>{{ $t('howto.developer.notes.compatibility') }} {{ $t('howto.developer.notes.mastodonExample') }}</li>
                 <li>{{ $t('howto.developer.notes.visibility') }}</li>
@@ -357,7 +357,7 @@
     </div>
     <!-- Trying it needs no setup: the share page takes a pasted URL or text -->
     <div class="mt-10 text-center">
-      <p class="mb-3 text-sm text-gray-600">{{ $t('howto.tryIt') }}</p>
+      <p class="mb-3 text-sm text-muted-foreground">{{ $t('howto.tryIt') }}</p>
       <router-link
         to="/share"
         class="inline-flex items-center justify-center px-8 py-3 rounded-md text-white font-medium bg-blue-600 hover:bg-blue-700 transition-colors"

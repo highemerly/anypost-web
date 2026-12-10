@@ -6,7 +6,7 @@
     slot holds what comes after (a button the steps point at below, notes).
   -->
   <div>
-    <h3 class="flex items-center gap-2 mb-2 font-semibold text-gray-900">
+    <h3 class="flex items-center gap-2 mb-2 font-semibold text-foreground">
       <span
         class="shrink-0 flex items-center justify-center h-6 w-6 rounded-full text-xs text-white"
         :class="phase === 'setup' ? 'bg-gray-500' : 'bg-blue-600'"
@@ -18,7 +18,7 @@
     </h3>
     <div class="pl-8">
       <slot name="before" />
-      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-gray-700">
+      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-body">
         <li v-for="(step, i) in tm(`howto.${method}.${phase}.steps`)" :key="i">{{ rt(step) }}</li>
       </ol>
       <slot />

@@ -1,36 +1,36 @@
 <template>
   <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
-      <h1 class="text-3xl font-extrabold text-gray-900">
+      <h1 class="text-3xl font-extrabold text-foreground">
         {{ $t('services.title') }}
       </h1>
-      <p class="mt-4 text-lg text-gray-600">
+      <p class="mt-4 text-lg text-muted-foreground">
         {{ $t('services.description') }}
       </p>
     </div>
 
     <!-- Fediverse Services -->
     <div class="mb-12">
-      <h2 class="text-2xl font-bold text-gray-900 mb-6">
+      <h2 class="text-2xl font-bold text-foreground mb-6">
         {{ $t('services.fediverse.title') }}
       </h2>
-      <p class="text-gray-600 mb-6">
+      <p class="text-muted-foreground mb-6">
         {{ $t('services.fediverse.description') }}
       </p>
 
-      <div class="bg-white rounded-lg shadow-xs border border-gray-200 p-6">
+      <div class="bg-card rounded-lg shadow-xs border border-border p-6">
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div v-for="service in fediverseServices" :key="service.name" class="flex items-center p-3 rounded-lg hover:bg-gray-50">
+          <div v-for="service in fediverseServices" :key="service.name" class="flex items-center p-3 rounded-lg hover:bg-muted">
             <div class="shrink-0">
               <img
                 :src="service.icon"
                 :alt="service.name"
-                class="w-8 h-8 object-contain"
+                class="w-8 h-8 object-contain logo"
                 @error="handleImageError"
               />
             </div>
             <div class="ml-3">
-              <h3 class="text-base font-medium text-gray-900">{{ service.displayName }}</h3>
+              <h3 class="text-base font-medium text-foreground">{{ service.displayName }}</h3>
             </div>
           </div>
         </div>
@@ -39,38 +39,38 @@
 
     <!-- Traditional Services -->
     <div class="mb-12">
-      <h2 class="text-2xl font-bold text-gray-900 mb-6">
+      <h2 class="text-2xl font-bold text-foreground mb-6">
         {{ $t('services.traditional.title') }}
       </h2>
-      <p class="text-gray-600 mb-6">
+      <p class="text-muted-foreground mb-6">
         {{ $t('services.traditional.description') }}
       </p>
 
-      <div class="bg-white rounded-lg shadow-xs border border-gray-200 p-6">
+      <div class="bg-card rounded-lg shadow-xs border border-border p-6">
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div v-for="service in traditionalServices" :key="service.name" class="flex items-center p-3 rounded-lg hover:bg-gray-50">
+          <div v-for="service in traditionalServices" :key="service.name" class="flex items-center p-3 rounded-lg hover:bg-muted">
             <div class="shrink-0">
               <img
                 :src="service.icon"
                 :alt="service.name"
-                class="w-8 h-8 object-contain"
+                class="w-8 h-8 object-contain logo"
                 @error="handleImageError"
               />
             </div>
             <div class="ml-3">
-              <h3 class="text-base font-medium text-gray-900">{{ service.displayName }}</h3>
+              <h3 class="text-base font-medium text-foreground">{{ service.displayName }}</h3>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <p class="text-gray-600 mb-6">
+    <p class="text-muted-foreground mb-6">
         {{ $t('services.more') }}
     </p>
 
     <!-- Additional Information -->
-    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+    <div class="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-lg p-6">
       <div class="flex">
         <div class="shrink-0">
           <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
@@ -78,10 +78,10 @@
           </svg>
         </div>
         <div class="ml-3">
-          <h3 class="text-sm font-medium text-blue-800">
+          <h3 class="text-sm font-medium text-blue-800 dark:text-blue-200">
             {{ $t('services.info.title') }}
           </h3>
-          <div class="mt-2 text-sm text-blue-700">
+          <div class="mt-2 text-sm text-blue-700 dark:text-blue-300">
             <p>{{ $t('services.info.description') }}</p>
           </div>
         </div>
@@ -89,55 +89,55 @@
     </div>
 
     <!-- License & Attribution（旧 /license。/license からはここへリダイレクトする） -->
-    <section id="license" class="mt-16 pt-12 border-t border-gray-200 scroll-mt-4">
-      <h2 class="text-2xl font-bold text-gray-900">
+    <section id="license" class="mt-16 pt-12 border-t border-border scroll-mt-4">
+      <h2 class="text-2xl font-bold text-foreground">
         {{ $t('services.license.title') }}
       </h2>
-      <p class="mt-2 text-sm text-gray-500">
+      <p class="mt-2 text-sm text-subtle">
         {{ $t('services.license.lastUpdated') }}
       </p>
-      <p class="mt-4 text-gray-600">
+      <p class="mt-4 text-muted-foreground">
         {{ $t('services.license.intro') }}
       </p>
 
       <!-- 公開ライセンスのロゴ：CC の帰属表示（作者・出典・ライセンス）をここに置く -->
-      <h3 class="mt-10 text-lg font-semibold text-gray-900">
+      <h3 class="mt-10 text-lg font-semibold text-foreground">
         {{ $t('services.license.openLogos.title') }}
       </h3>
-      <p class="mt-2 text-gray-600">
+      <p class="mt-2 text-muted-foreground">
         {{ $t('services.license.openLogos.description') }}
       </p>
       <ul class="mt-4 space-y-4">
         <li
           v-for="logo in openLicensedLogos"
           :key="logo.key"
-          class="flex items-start bg-white rounded-lg border border-gray-200 p-4"
+          class="flex items-start bg-card rounded-lg border border-border p-4"
         >
           <img
             :src="logo.icon"
             :alt="logo.name"
-            class="w-10 h-10 mr-4 shrink-0 object-contain"
+            class="w-10 h-10 mr-4 shrink-0 object-contain logo"
             @error="handleImageError"
           />
           <div class="min-w-0 text-sm">
-            <div class="text-base font-semibold text-gray-900">{{ logo.name }}</div>
-            <p class="mt-1 text-gray-600">{{ $t(`services.license.openLogos.${logo.key}`) }}</p>
-            <p class="mt-1 text-gray-600">
+            <div class="text-base font-semibold text-foreground">{{ logo.name }}</div>
+            <p class="mt-1 text-muted-foreground">{{ $t(`services.license.openLogos.${logo.key}`) }}</p>
+            <p class="mt-1 text-muted-foreground">
               {{ $t('services.license.labels.license') }}:
-              <a :href="logo.licenseUrl" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 underline">
+              <a :href="logo.licenseUrl" target="_blank" rel="noopener noreferrer" class="text-link hover:text-link-hover underline">
                 {{ logo.license }}
               </a>
-              <span class="mx-2 text-gray-300">|</span>
+              <span class="mx-2 text-faint">|</span>
               {{ $t('services.license.labels.source') }}:
-              <a :href="logo.sourceUrl" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 underline wrap-break-word">
+              <a :href="logo.sourceUrl" target="_blank" rel="noopener noreferrer" class="text-link hover:text-link-hover underline wrap-break-word">
                 {{ logo.sourceLabel }}
               </a>
             </p>
-            <details v-if="logo.mitCopyright" class="mt-2 text-gray-600">
-              <summary class="cursor-pointer text-blue-600 hover:text-blue-800">
+            <details v-if="logo.mitCopyright" class="mt-2 text-muted-foreground">
+              <summary class="cursor-pointer text-link hover:text-link-hover">
                 {{ $t('services.license.labels.fullText') }}
               </summary>
-              <pre class="mt-2 p-3 bg-gray-50 rounded text-xs whitespace-pre-wrap">{{ logo.mitCopyright }}
+              <pre class="mt-2 p-3 bg-muted rounded text-xs whitespace-pre-wrap">{{ logo.mitCopyright }}
 
 {{ MIT_PERMISSION_NOTICE }}</pre>
             </details>
@@ -146,37 +146,37 @@
       </ul>
 
       <!-- 商標：一覧は上の対応サービスの配列から作る（ロゴの再掲はしない） -->
-      <h3 class="mt-10 text-lg font-semibold text-gray-900">
+      <h3 class="mt-10 text-lg font-semibold text-foreground">
         {{ $t('services.license.trademarks.title') }}
       </h3>
-      <p class="mt-2 text-gray-600">
+      <p class="mt-2 text-muted-foreground">
         {{ $t('services.license.trademarks.description') }}
       </p>
       <dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 text-sm">
         <div
           v-for="service in trademarkedServices"
           :key="service.name"
-          class="flex justify-between gap-4 py-2 border-b border-gray-100"
+          class="flex justify-between gap-4 py-2 border-b border-border"
         >
-          <dt class="font-medium text-gray-900">{{ service.displayName }}</dt>
-          <dd class="text-gray-600 text-right">{{ service.holder }}</dd>
+          <dt class="font-medium text-foreground">{{ service.displayName }}</dt>
+          <dd class="text-muted-foreground text-right">{{ service.holder }}</dd>
         </div>
       </dl>
-      <p class="mt-4 text-sm text-gray-600">
+      <p class="mt-4 text-sm text-muted-foreground">
         {{ $t('services.license.trademarks.others') }}
       </p>
 
       <!-- AnyPost 自身のライセンス -->
-      <h3 class="mt-10 text-lg font-semibold text-gray-900">
+      <h3 class="mt-10 text-lg font-semibold text-foreground">
         {{ $t('services.license.sourceCode.title') }}
       </h3>
-      <p class="mt-2 text-gray-600">
+      <p class="mt-2 text-muted-foreground">
         {{ $t('services.license.sourceCode.description') }}
         <a
           href="https://github.com/highemerly/anypost-web"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-blue-600 hover:text-blue-800 underline"
+          class="text-link hover:text-link-hover underline"
         >
           {{ $t('services.license.sourceCode.link') }}
         </a>

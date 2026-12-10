@@ -3,19 +3,19 @@
   <dialog
     ref="dialogRef"
     aria-labelledby="supported-services-title"
-    class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[85vh] rounded-lg bg-white p-0 shadow-xl backdrop:bg-black/50"
+    class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[85vh] rounded-lg bg-card p-0 shadow-xl backdrop:bg-black/50"
     @click="handleBackdropClick"
     @close="isOpen = false"
   >
     <!-- 開いたときだけ中身を描画する（共有画面を開いただけでアイコンを読み込まないため） -->
     <div v-if="isOpen" class="flex max-h-[85vh] flex-col">
-      <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-        <h2 id="supported-services-title" class="text-lg font-bold text-gray-900">
+      <div class="flex items-center justify-between border-b border-border px-5 py-4">
+        <h2 id="supported-services-title" class="text-lg font-bold text-foreground">
           {{ $t('services.title') }}
         </h2>
         <button
           type="button"
-          class="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+          class="rounded-md p-1 text-faint hover:bg-accent hover:text-muted-foreground"
           :aria-label="$t('share.close')"
           @click="close"
         >
@@ -27,25 +27,25 @@
 
       <div class="overflow-y-auto px-5 py-4">
         <section v-for="group in groups" :key="group.key" class="mb-5 last:mb-0">
-          <h3 class="mb-2 text-sm font-semibold text-gray-700">{{ $t(group.titleKey) }}</h3>
+          <h3 class="mb-2 text-sm font-semibold text-body">{{ $t(group.titleKey) }}</h3>
           <ul class="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3">
             <li v-for="service in group.services" :key="service.name" class="flex min-w-0 items-center">
               <img
                 :src="service.icon"
                 alt=""
-                class="h-5 w-5 shrink-0 object-contain"
+                class="h-5 w-5 shrink-0 object-contain logo"
                 @error="handleImageError"
               />
-              <span class="ml-2 truncate text-sm text-gray-800">{{ service.displayName }}</span>
+              <span class="ml-2 truncate text-sm text-foreground">{{ service.displayName }}</span>
             </li>
           </ul>
         </section>
       </div>
 
-      <div class="flex justify-end border-t border-gray-200 px-5 py-3">
+      <div class="flex justify-end border-t border-border px-5 py-3">
         <router-link
           to="/services"
-          class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline"
+          class="inline-flex items-center text-sm font-medium text-link hover:text-link-hover hover:underline"
         >
           {{ $t('share.seeMoreServices') }}
           <svg class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
