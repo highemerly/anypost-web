@@ -383,6 +383,7 @@ import {
 import HowToPhase from '../components/HowToPhase.vue'
 import SupportedServicesDialog from '../components/SupportedServicesDialog.vue'
 import { SHARE_BUTTON_ICONS } from '../data/shareButtonIcons'
+import { normalizeServerName } from '../utils/serverName'
 
 const { t: $t } = useI18n()
 
@@ -455,7 +456,7 @@ const customServerName = ref('')
 
 const bookmarkletCode = computed(() => {
   const host = currentHost.value
-  const serverName = customServerName.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/$/, '')
+  const serverName = normalizeServerName(customServerName.value)
   const server = serverName ? `+'&i=${encodeURIComponent(serverName)}&a=1'` : ''
   return `javascript:window.open('${host}/share?s='+encodeURIComponent(location.href)+'&t='+encodeURIComponent(document.title)${server}, '', 'width=500,height=750')`
 })

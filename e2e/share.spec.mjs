@@ -40,6 +40,43 @@ test('lowercases a capitalized server name', async ({ page, request }) => {
   expect(received).not.toContainEqual({ method: 'GET', url: '/api/v2/instances/Mastodon.Example' })
 })
 
+// サーバー名の代わりにハンドルやプロフィールの URL を渡されても、ホスト名を取り出して API に問い合わせ、
+// 共有先の URL を作り、記憶すること。API はハンドルを受け付けるが、そのまま使うと共有先が
+// https://%40alice@mastodon.example/share になる
+const SERVER_NAME_FORMS = [
+  { name: 'a handle', i: '@alice@mastodon.example' },
+  { name: 'a profile URL', i: 'https://mastodon.example/@alice' },
+  { name: 'fullwidth characters', i: '＠alice＠ｍａｓｔｏｄｏｎ．ｅｘａｍｐｌｅ' }
+]
+
+for (const { name, i } of SERVER_NAME_FORMS) {
+  test(`takes the server from ${name}`, async ({ page, request }) => {
+    const navigation = page.waitForRequest(
+      (r) => r.isNavigationRequest() && new URL(r.url()).hostname === 'mastodon.example'
+    )
+    await page.goto(`/share?i=${encodeURIComponent(i)}&t=Hello&a=1`)
+
+    const url = new URL((await navigation).url())
+    await page.goto('/share')
+    expect(url.username).toBe('')
+    expect(`${url.origin}${url.pathname}`).toBe('https://mastodon.example/share')
+    await expect(page.locator('option', { hasText: 'mastodon.example (previously used)' })).toBeAttached()
+
+    const received = await (await request.get(`${FAKE_API}/__requests`)).json()
+    expect(received.filter((r) => r.url.startsWith('/api/v2/instances/') && r.url.includes('alice'))).toEqual([])
+  })
+}
+
+// 入力欄に貼ったハンドルは、フォーカスが外れたらホスト名に書き換えて見せること
+test('rewrites a pasted handle to the server name on blur', async ({ page }) => {
+  await page.goto('/share')
+  const input = page.locator('#instance-name')
+  await input.fill('@Alice@Mastodon.Example')
+  await input.blur()
+  await expect(input).toHaveValue('mastodon.example')
+  await expect(page.getByText('Platform Type: mastodon')).toBeVisible()
+})
+
 // サーバー名の入力欄で、スマホのキーボードが先頭の大文字化・自動修正をしないこと
 test('server name input turns off phone keyboard corrections', async ({ page }) => {
   await page.goto('/share')
