@@ -1,5 +1,6 @@
 <template>
-  <div class="relative">
+  <!-- inline-block: as wide as the select, so the arrow sits inside it even in a full-width column (the footer) -->
+  <div class="relative inline-block">
     <select
       v-model="currentLocale"
       @change="changeLanguage"
