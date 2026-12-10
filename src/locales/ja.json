@@ -109,110 +109,144 @@
   },
   "howto": {
     "title": "使い方",
-    "description": "AnyPost.devの使い方をご紹介します",
+    "question": "どうやって使いますか？",
+    "tabs": {
+      "share": {
+        "label": "あなたがページを共有",
+        "description": "あなたが開いているページを簡単に投稿します。お好みの方法を選択してください。"
+      },
+      "embed": {
+        "label": "自分のサイトにボタンを設置",
+        "description": "自分のブログやサイトに共有ボタンを置き、閲覧者に投稿してもらいます。お好みの設定方法を選択してください。"
+      }
+    },
+    "thisDevice": "おすすめ",
+    "phases": {
+      "setup": "インストール手順（事前準備）",
+      "use": "共有する手順"
+    },
+    "methods": {
+      "ios": {
+        "title": "iOS ショートカット",
+        "summary": "iPhone・iPad のみ対応"
+      },
+      "android": {
+        "title": "Android 共有メニュー",
+        "summary": "Android のスマホ・タブレットのみ対応"
+      },
+      "bookmarklet": {
+        "title": "ブックマークレット",
+        "summary": "PC・スマホのすべてのブラウザに対応"
+      },
+      "button": {
+        "title": "標準ボタンを設置",
+        "summary": "デザインを選んでコードを貼るだけ"
+      },
+      "link": {
+        "title": "自分でボタンを作って設置",
+        "summary": "パラメータを指定して細かくカスタマイズ（開発者向け）"
+      }
+    },
+    "bookmarklet": {
+      "description": "ブックマークに登録しておくと、見ているページをいつでも共有できます。パソコンでもスマホでも使えます。",
+      "serverLabel": "投稿先のサーバー名（任意）",
+      "serverPlaceholder": "例: mastodon.social",
+      "serverHelp": "入力した場合、毎回そのサーバーの投稿画面まで自動で進みます。入力しない場合、毎回投稿先を手動で入力します（ただし、前回投稿したサーバーは記憶されます）。",
+      "codeLabel": "ブックマークレット",
+      "setup": {
+        "steps": [
+          "上のコードをコピーします。",
+          "ブラウザで新しいブックマークを作り、URL の欄にコードを貼り付けます。"
+        ],
+        "mobile": "iOS の Safari では、適当なページで通常のブックマークを作ってから、編集で URL を上記のブックマークレットに置き換える必要がある場合があります。"
+      },
+      "use": {
+        "steps": [
+          "共有したいページで、そのブックマークを開きます。"
+        ],
+        "mobile": "Android の Chrome では、アドレスバーにブックマークの名前を入力し、候補から選ぶことで投稿できます。"
+      }
+    },
     "android": {
-      "title": "Android の共有メニューから使う",
       "description": "AnyPost をホーム画面に追加（インストール）しておくと、Chrome やほかのアプリの共有メニューに AnyPost が出るようになります。",
-      "steps": {
-        "step1": "1. Android の Chrome でこのサイトを開き、メニュー（︙）から「ホーム画面に追加」または「アプリをインストール」を選びます。これで事前準備は終わりです。",
-        "step2": "2. 共有したいページやアプリで共有ボタンを押し、「AnyPost」を選びます。",
-        "step3": "3. 共有画面が開くので、投稿先のサーバーを選んで投稿します。前回使ったサーバーは記憶されています。"
+      "setup": {
+        "steps": [
+          "Android の Chrome でこのサイトを開き、メニュー（︙）から「ホーム画面に追加」または「アプリをインストール」を選びます。"
+        ]
+      },
+      "use": {
+        "steps": [
+          "共有したいページやアプリで共有ボタンを押し、「AnyPost」を選びます。",
+          "共有画面が開くので、投稿先のサーバーを選び、「投稿する！」を押します（前回使ったサーバーは記憶されます）。",
+          "遷移先の画面で投稿します。"
+        ]
       }
     },
     "ios": {
-      "title": "iPhone・iPad の共有ボタンから使う",
       "description": "ショートカットを追加しておくと、Safari などの共有ボタンから、見ているページを AnyPost で共有できます。",
       "addButton": "ショートカットを追加する",
-      "steps": {
-        "step1": "1. 上のボタンを iPhone・iPad で開き、「ショートカットを追加」をタップします。これで事前準備は終わりです。",
-        "step2": "2. 共有したいページで共有ボタンを押し、「anypostで共有」を選びます。",
-        "step3": "3. 投稿先のサーバー名を入力すると、そのサーバーの投稿画面が開きます。2回目からは、前回のサーバー名が入った状態で聞かれます。"
+      "setup": {
+        "steps": [
+          "下のボタンを iPhone・iPad で開き、「ショートカットを追加」をタップします。"
+        ]
+      },
+      "use": {
+        "steps": [
+          "共有したいページで共有ボタンを押し、「anypostで共有」を選びます。",
+          "表示されたダイアログに投稿先のサーバー名を入力します（前回使ったサーバーは記憶されます）。",
+          "遷移先の画面で投稿します。"
+        ]
       },
       "notes": {
-        "requirement": "iOS・iPadOS 27 以降で使えます。",
-        "login": "投稿画面は既定のブラウザ（通常は Safari）で開きます。そのブラウザで投稿先にログインしていない場合は、初回にログインが必要です。",
-        "title": "ページのタイトルも本文に入ります。Safari 以外のアプリ（Chrome など）から共有したときは、タイトルを取るためにそのページを読み込むので、初めてのサイトでは接続してよいかの確認が出ます。"
-      }
-    },
-    "browser": {
-      "title": "ブラウザで利用する",
-      "or": "または",
-      "bookmarklet": {
-        "title": "ブックマークレットを登録する",
-        "description": "あらかじめブラウザのお気に入りに登録しておくだけで、どのページでも簡単にシェアできます。",
-        "codeLabel": "ブックマークレット",
-        "steps": {
-          "step1": "1. 上記のブックマークレットをコピーしてください。",
-          "step2": "2. ブラウザのお気に入りに新しいブックマークを作成し、URLに貼り付けます。これで事前準備は終わりです。",
-          "step3": "3. シェアしたいページでブックマークをクリックしてください。",
-          "step4": "4. 表示された投稿ページで投稿先のサーバー名を入力してシェアしてください"
-        }
-      },
-      "serverSpecific": {
-        "title": "よく使う投稿先を設定したブックマークを作成して登録する",
-        "description": "あらかじめブラウザのお気に入りに登録しておくだけで、どのページでも簡単にシェアできます。投稿先サーバー名をあらかじめ設定しておくことで、毎回投稿先を指定する必要がなくなります。",
-        "serverLabel": "投稿先サーバー名",
-        "serverPlaceholder": "例: mastodon.social",
-        "codeLabel": "ブックマークレット",
-        "steps": {
-          "step1": "1. 上記の入力欄に投稿先サーバー名を入力します。",
-          "step2": "2. 表示されたブックマークレットをコピーします。",
-          "step3": "3. ブラウザのお気に入りに新しいブックマークを作成し、URLに貼り付けます。これで事前準備は終わりです。",
-          "step4": "4. あとは、シェアしたいページでブックマークをクリックするだけ！"
-        }
+        "requirement": "このショートカットは iOS・iPadOS 27 以降にのみ対応しています。",
+        "login": "anypost.dev への接続許可を求められます。",
+        "title": "Safari 以外のブラウザ（Chrome など）から共有したときは、iOS ショートカットの制約上、共有するページに再度アクセスする必要があります。そのため、当該サイトへの接続許可を求められます。"
       }
     },
     "website": {
-      "title": "あなたのWebサイトやブログにボタンを設置する",
       "shareButton": {
-        "title": "ページをシェアするボタンを設置する",
-        "description": "以下のコードをあなたのブログやWebサイトに貼り付けてください。",
-        "codeLabel": "HTMLコード",
-        "preview": "プレビュー"
+        "description": "以下のコードをあなたのブログや Web サイトに貼り付けてください。",
+        "codeLabel": "HTML コード"
       },
       "designSelection": "デザインを選択",
+      "groups": {
+        "general": "一般",
+        "names": "投稿先（文字）",
+        "logos": "投稿先（ロゴ）"
+      },
       "designs": {
-        "defaultBlue": {
-          "name": "デフォルトブルー",
-          "description": "オリジナルのブルーデザイン"
+        "standard": {
+          "name": "ブルー"
         },
-        "orangeEnergy": {
-          "name": "オレンジエナジー",
-          "description": "エネルギッシュなオレンジデザイン"
+        "serviceNames": {
+          "name": "ブルーモーション"
         },
-        "socialIcons": {
-          "name": "ソーシャルアイコン",
-          "description": "対応サービスのアイコンを表示するライトデザイン"
+        "orange": {
+          "name": "オレンジグロー"
         },
-        "socialIconsDark": {
-          "name": "ソーシャルアイコンダーク",
-          "description": "対応サービスのアイコンを表示するダークデザイン"
+        "compact": {
+          "name": "コンパクト"
         },
-        "minimalDark": {
-          "name": "ミニマルダーク",
-          "description": "シンプルで小さなダークデザイン"
+        "iconsLight": {
+          "name": "ホワイト"
         },
-        "purpleDynamic": {
-          "name": "パープルダイナミック",
-          "description": "対応サービス名がアニメーションでスクロールするパープルデザイン"
+        "iconsDark": {
+          "name": "ブラック"
         },
-        "glassMorphism": {
-          "name": "グラスモーフィズム",
-          "description": "フロストガラス風の半透明モダンデザイン"
-        },
-        "socialIconsRow": {
-          "name": "ソーシャルアイコンバー",
-          "description": "対応サービスのアイコンを横並びで表示する文字なしデザイン"
+        "iconBar": {
+          "name": "ピンクパレード"
         }
       },
-      "customButton": {
-        "title": "（デベロッパー向け）カスタマイズして利用する",
-        "description": "https://anypost.dev/share に以下のクエリ文字列を追加すると、投稿内容や投稿先を自由にカスタマイズできます。"
-      }
+      "labelInput": "ボタンの文字",
+      "labels": {
+        "share": "シェア",
+        "shareExclaimed": "シェア！"
+      },
+      "iconSelection": "表示するアイコン",
+      "iconSelectionHelp": "押された順番に並びます。"
     },
     "developer": {
-      "title": "ボタンを自由に開発して設置する（デベロッパー向け）",
-      "description": "https://anypost.dev/share に以下のクエリ文字列を追加すると、投稿内容や投稿先を自由にカスタマイズできます。",
+      "description": "ボタンのデザインを自由に決めたい場合は、ボタンやリンクを自分で作り、リンク先を https://anypost.dev/share にします。その URL に以下のパラメータ（クエリ文字列）を付けると、開いた共有画面に投稿内容や投稿先をあらかじめ入れておけます。閲覧中のページを共有してもらうには、s にそのページの URL を入れます。",
       "table": {
         "parameter": "パラメータ",
         "description": "説明",
@@ -220,14 +254,14 @@
       },
       "parameters": {
         "text": "投稿内容",
-        "url": "共有するURL",
+        "url": "共有する URL",
         "instance": "投稿先サーバー名",
         "visibility": "公開範囲",
         "hashtag": "ハッシュタグ（#なし）",
-        "autoRedirect": "自動投稿（1で有効）"
+        "autoRedirect": "自動投稿（1 で有効）"
       },
       "samples": {
-        "title": "サンプルURL",
+        "title": "サンプル URL",
         "basic": "基本的な使用例",
         "withInstance": "サーバーと公開範囲を指定",
         "autoRedirect": "自動投稿の例"
@@ -235,11 +269,12 @@
       "notes": {
         "title": "注意事項",
         "optional": "全てのパラメータは任意です。ただし、自動投稿を有効にする場合は、公開先サーバー名が必須になります。",
-        "compatibility": "全てのパラメータがすべての投稿先に対応しているわけではありません。よって、投稿先によって無視されるパラメータが存在します。",
-        "mastodonExample": "例: Mastodonではハッシュタグは無視されます。そのため、ハッシュタグを投稿したい場合は、投稿内容（t）にハッシュタグを含めてシェアするしかありません。",
-        "visibility": "公開範囲は、mastodonとmisskeyのみ対応しており、mastodonは public/unlisted/private/direct から、misskeyは public/home/followers/specified から選択できます。"
+        "compatibility": "一部パラメータに対応していない投稿先があります。その場合、そのパラメータは無視されます。",
+        "mastodonExample": "例: Mastodon ではハッシュタグ（h）は無視されます。投稿内容（t）にハッシュタグを含めることを検討してください。",
+        "visibility": "公開範囲は、Mastodon と Misskey のみ対応しており、Mastodon は public/unlisted/private/direct から、Misskey は public/home/followers/specified から選択できます。"
       }
-    }
+    },
+    "tryIt": "準備しなくても、URL や本文を貼り付けて試せます。"
   },
   "privacy": {
     "title": "プライバシーポリシー"
