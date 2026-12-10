@@ -14,7 +14,7 @@ https://anypost.dev
 
 | パラメータ | 内容 |
 |---|---|
-| `i` | 共有先のサーバー（例：`mastodon.social`） |
+| `i` | 共有先のサーバー（例：`mastodon.social`）。ハンドル（`@alice@mastodon.social`）やプロフィールの URL（`https://mastodon.social/@alice`）を渡してもホスト名を取り出す |
 | `t` | 本文 |
 | `s` | 共有する URL |
 | `v` | 公開範囲（例：Mastodon なら `public`・`unlisted`） |

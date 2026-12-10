@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
+import { normalizeServerName } from '@/utils/serverName'
 
 // Configuration constants
 const API_TIMEOUT = 9000 // ms
@@ -429,18 +430,15 @@ export const useInstanceStore = defineStore('instance', {
     },
 
     async fetchInstanceInfo(instanceName) {
-      if (!instanceName) {
+      // Down to the host name ("Mastodon.social", "@alice@mastodon.social" and
+      // "https://mastodon.social/@alice" all become "mastodon.social"), so that they hit the same
+      // cache, API lookup and share URL. The API takes a handle too, but the share URL built on
+      // one would be https://@alice@mastodon.social/share
+      const cleanInstanceName = normalizeServerName(instanceName)
+      if (!cleanInstanceName) {
         this.error = 'invalidServer'
         return null
       }
-
-      // Clean instance name. Host names are case-insensitive, and phone keyboards capitalize the
-      // first letter: lowercase so "Mastodon.social" hits the same cache, API lookup and share URL
-      const cleanInstanceName = instanceName
-        .trim()
-        .toLowerCase()
-        .replace(/^https?:\/\//, '')
-        .replace(/\/$/, '')
 
       // Check API cache first
       if (this.apiCache.has(cleanInstanceName)) {

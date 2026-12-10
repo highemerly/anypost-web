@@ -324,6 +324,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useInstanceStore } from '@/stores/instanceStore'
 import SupportedServicesDialog from '@/components/SupportedServicesDialog.vue'
+import { normalizeServerName } from '@/utils/serverName'
 import { ArrowUpOnSquareIcon } from '@heroicons/vue/24/outline'
 
 // Configuration constants
@@ -424,15 +425,10 @@ const getErrorMessage = computed(() => {
 
 // FQDN バリデーション関数
 const isValidFQDN = (hostname) => {
-  if (!hostname || typeof hostname !== 'string') return false
+  // ハンドル・プロフィールの URL などからホスト名を取り出してから見る
+  const cleaned = normalizeServerName(hostname)
 
-  // 基本的なクリーンアップ
-  const cleaned = hostname.trim().replace(/^https?:\/\//, '').replace(/\/$/, '')
-
-  // 空文字チェック
-  if (!cleaned) return false
-
-  // ドット（.）が1つ以上含まれているかチェック
+  // ドット（.）が1つ以上含まれているかチェック（空文字も弾かれる）
   return cleaned.includes('.')
 }
 
@@ -545,6 +541,13 @@ const handleInputFocus = () => {
 }
 
 const handleInputBlur = () => {
+  // ハンドル（@alice@mastodon.social）やプロフィールの URL を貼ったら、フォーカスが外れた時点で
+  // 実際に使うホスト名に書き換えて見せる。入力中は書き換えない（"@alice@mast" が "mast" になるため）。
+  // 取り出せないもの（ドットが無い）は、エラーが分かるようにそのまま残す
+  const normalized = normalizeServerName(formData.instanceName)
+  if (normalized.includes('.') && normalized !== formData.instanceName) {
+    formData.instanceName = normalized
+  }
   // ブラー時は値の変更チェックのみ（ローテーション制御なし）
   handleInstanceChange()
 }
@@ -708,7 +711,7 @@ const parseQueryParams = () => {
   // Map query parameters (すべてオプショナル)
   if (params.i) {
     const decoded = typeof params.i === 'string' ? decodeURIComponent(params.i) : params.i
-    formData.instanceName = decoded.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    formData.instanceName = normalizeServerName(decoded)
     console.log('Instance name set to:', formData.instanceName)
   }
   if (params.t) {

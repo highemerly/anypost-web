@@ -1,3 +1,5 @@
+import { normalizeServerName } from './serverName'
+
 // Query parameter constants (matching original getRequest.js)
 const GETPARAMS = {
   INSTANCE: 'i',
@@ -23,9 +25,7 @@ export function parseRequestParams(searchParams) {
   }
 
   const req = {
-    instanceName: params[GETPARAMS.INSTANCE]
-      ? params[GETPARAMS.INSTANCE].replace(/^https?:\/\//, '').replace(/\/$/, '')
-      : '',
+    instanceName: normalizeServerName(params[GETPARAMS.INSTANCE]),
     text: params[GETPARAMS.TEXT] || '',
     url: params[GETPARAMS.URL] || '',
     visibility: params[GETPARAMS.VISIBILITY] || 'public',
