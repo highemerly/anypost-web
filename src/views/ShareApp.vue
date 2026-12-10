@@ -222,6 +222,15 @@
             :placeholder="$t('share.postTextPlaceholder')"
             class="w-full px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           ></textarea>
+          <!-- 文字数（URL・ハッシュタグ込みの見込み）。超えても投稿は止めない: 数え方は近似で、最後は共有先が判定する -->
+          <p
+            v-if="characterCount"
+            data-testid="character-count"
+            class="mt-1 text-right text-xs tabular-nums"
+            :class="characterCount.count > characterCount.limit ? 'text-red-600 dark:text-red-400 font-medium' : 'text-subtle'"
+          >
+            {{ characterCount.count }} / {{ characterCount.limit }}
+          </p>
         </div>
 
         <!-- URL -->
@@ -325,6 +334,7 @@ import { useI18n } from 'vue-i18n'
 import { useInstanceStore } from '@/stores/instanceStore'
 import SupportedServicesDialog from '@/components/SupportedServicesDialog.vue'
 import { normalizeServerName } from '@/utils/serverName'
+import { countPost } from '@/utils/characterCount'
 import { ArrowUpOnSquareIcon } from '@heroicons/vue/24/outline'
 
 // Configuration constants
@@ -378,6 +388,13 @@ let currentRequestController = null
 
 // Computed properties
 const instanceInfo = computed(() => instanceStore.currentInstance)
+
+// null: 共有先が決まっていない・上限が分からない・本文が投稿の本文にならない共有先
+const characterCount = computed(() => {
+  const info = instanceInfo.value
+  if (!info || info.type === 'unknown') return null
+  return countPost(formData, info.config, info.maxCharacters)
+})
 
 const availableVisibility = computed(() => {
   return instanceInfo.value?.config?.availableVisibility || []

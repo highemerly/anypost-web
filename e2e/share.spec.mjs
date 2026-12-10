@@ -287,3 +287,47 @@ test('hides "share with other apps" without the Web Share API or anything to sha
   await expect(page.locator('#post-text')).toHaveValue('Hello AnyPost')
   await expect(page.getByRole('button', { name: 'Share with other apps' })).toHaveCount(0)
 })
+
+// 本文の下に、共有先の上限に対する文字数を出すこと。URL・ハッシュタグも数え方は共有先に合わせ、
+// 超えたら赤くする（投稿は止めない）
+const LONG_URL = `https://example.com/${'a'.repeat(80)}`
+
+test('counts characters against the server limit, URLs as 23 on Mastodon', async ({ page }) => {
+  await page.goto(`/share?i=mastodon.example&t=${'a'.repeat(470)}&s=${encodeURIComponent(LONG_URL)}`)
+  const counter = page.getByTestId('character-count')
+  // 470 + space + 23
+  await expect(counter).toHaveText('494 / 500')
+  await expect(counter).not.toHaveClass(/text-red/)
+
+  await page.locator('#post-text').fill('a'.repeat(480))
+  await expect(counter).toHaveText('504 / 500')
+  await expect(counter).toHaveClass(/text-red/)
+  await expect(page.getByRole('button', { name: /Post/ }).first()).toBeEnabled()
+})
+
+const COUNTS = [
+  // あいう (2 each) + space + URL (23) + space + #foo
+  { name: 'X: CJK counts 2, with the hashtags', query: 'i=x.com&t=あいう&h=foo', text: '35 / 280' },
+  // Bluesky shortens links, so the URL is not counted
+  { name: 'Bluesky: URLs are not counted', query: 'i=bsky.app&t=Hello', text: '5 / 300' },
+  // あいう (2 each) + space + the URL at its full length (100)
+  { name: 'タイッツー: CJK counts 2, URLs in full', query: 'i=taittsuu.com&t=あいう', text: '107 / 280' }
+]
+
+for (const { name, query, text } of COUNTS) {
+  test(`counts characters for ${name}`, async ({ page }) => {
+    await page.goto(`/share?${query}&s=${encodeURIComponent(LONG_URL)}`)
+    await expect(page.getByTestId('character-count')).toHaveText(text)
+  })
+}
+
+// 上限が分からない・本文が無い共有先では出さないこと
+test('shows no character count where there is no limit or no text', async ({ page }) => {
+  await page.goto('/share?i=linkedin.com&t=Hello')
+  await expect(page.getByText('Platform Type: linkedin')).toBeVisible()
+  await expect(page.getByTestId('character-count')).toHaveCount(0)
+
+  await page.goto('/share?i=tumblr.com&t=Hello')
+  await expect(page.getByText('Platform Type: tumblr')).toBeVisible()
+  await expect(page.getByTestId('character-count')).toHaveCount(0)
+})

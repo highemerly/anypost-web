@@ -27,7 +27,15 @@ const BUILTIN = {
   bluesky: { type: 'bluesky', name: 'Bluesky' },
   'wa.me': { type: 'whatsapp', name: 'WhatsApp' },
   'tumblr.com': { type: 'tumblr', name: 'Tumblr' },
-  'taittsuu.com': { type: 'taittsuu', name: 'タイッツー' }
+  'taittsuu.com': { type: 'taittsuu', name: 'タイッツー' },
+  'x.com': { type: 'twitter', name: 'X' }
+}
+
+// 文字数の上限（builtin_services.yml と同じ値）。ここに無いサービスは null
+const SERVICE_LIMITS = {
+  twitter: { halfwidth: 280, fullwidth: 140 },
+  bluesky: { halfwidth: 300, fullwidth: 300 },
+  taittsuu: { halfwidth: 280, fullwidth: 140 }
 }
 
 // エラーを返すサーバー（コードと HTTP ステータスは本物と同じ）
@@ -66,7 +74,7 @@ const service = (domain, { type, name }) => ({
   node_name: name,
   thumbnail_url: null,
   icon_url: null,
-  max_characters: null,
+  max_characters: SERVICE_LIMITS[type] ?? null,
   open_registrations: true,
   usage: null,
   fetched_at: null,

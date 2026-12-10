@@ -60,12 +60,20 @@ export const INSTANCE_TYPES = {
 const joinTextAndUrl = (params) => [params.text, params.url].filter(Boolean).join(' ')
 
 // Instance configurations
+//
+// counter: how the character counter under the text counts for this destination (see
+// utils/characterCount.js). Left out where the text isn't the post body (it's a title on Lemmy,
+// PieFed and Friendica, where the API's limit is the body's) or there is no text at all.
+//   {}                 URLs at their full length
+//   { urlLength: 23 }  every URL counts 23 (Mastodon, X)
+//   { urlLength: 0 }   URLs not counted (Bluesky shortens them; Reddit's URL is its own field)
 const instanceConfigs = {
   [INSTANCE_TYPES.MISSKEY]: {
     name: INSTANCE_TYPES.MISSKEY,
     icon: '/assets/brand/misskey.png',
     availableParams: ['text', 'visibility', 'url'],
     availableVisibility: ['public', 'home', 'followers', 'specified'],
+    counter: {},
     generateUrl: (instanceName, params) => {
       const url = new URL(`https://${instanceName}/share`)
       if (params.text) url.searchParams.set('text', params.text)
@@ -80,6 +88,7 @@ const instanceConfigs = {
     icon: '/assets/brand/mastodon.png',
     availableParams: ['text', 'visibility', 'url'],
     availableVisibility: ['public', 'unlisted', 'private', 'direct'],
+    counter: { urlLength: 23 },
     generateUrl: (instanceName, params) => {
       const url = new URL(`https://${instanceName}/share`)
       if (params.text) url.searchParams.set('text', params.text)
@@ -94,6 +103,7 @@ const instanceConfigs = {
     icon: '/assets/brand/pleroma.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       // Pleroma-FE / Akkoma-FE read only ?message= (a url parameter is ignored)
       const url = new URL(`https://${instanceName}/`)
@@ -108,6 +118,7 @@ const instanceConfigs = {
     icon: '/assets/brand/gnusocial.png',
     availableParams: ['text'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       const url = new URL(`https://${instanceName}/notice/new`)
       if (params.text) url.searchParams.set('status_textarea', params.text)
@@ -120,6 +131,7 @@ const instanceConfigs = {
     icon: '/assets/brand/diaspora.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       const url = new URL(`https://${instanceName}/bookmarklet`)
       if (params.text) url.searchParams.set('notes', params.text)
@@ -146,6 +158,7 @@ const instanceConfigs = {
     icon: '/assets/brand/twitter.png',
     availableParams: ['text', 'url', 'hashtag'],
     availableVisibility: [],
+    counter: { urlLength: 23 },
     generateUrl: (instanceName, params) => {
       const url = new URL('https://x.com/intent/tweet')
       if (params.text) url.searchParams.set('text', params.text)
@@ -232,6 +245,7 @@ const instanceConfigs = {
     icon: '/assets/brand/reddit.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: { urlLength: 0 },
     generateUrl: (instanceName, params) => {
       const url = new URL('https://www.reddit.com/submit')
       if (params.text) url.searchParams.set('title', params.text)
@@ -258,6 +272,7 @@ const instanceConfigs = {
     icon: '/assets/brand/bluesky.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: { urlLength: 0 },
     generateUrl: (instanceName, params) => {
       const url = new URL('https://bsky.app/intent/compose')
       const text = joinTextAndUrl(params)
@@ -271,6 +286,7 @@ const instanceConfigs = {
     icon: '/assets/brand/whatsapp.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       const url = new URL('https://wa.me/')
       const text = joinTextAndUrl(params)
@@ -284,6 +300,7 @@ const instanceConfigs = {
     icon: '/assets/brand/telegram.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       const url = new URL('https://t.me/share/url')
       if (params.url) url.searchParams.set('url', params.url)
@@ -297,6 +314,7 @@ const instanceConfigs = {
     icon: '/assets/brand/threads.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       const url = new URL('https://www.threads.net/intent/post')
       if (params.text) url.searchParams.set('text', params.text)
@@ -310,6 +328,7 @@ const instanceConfigs = {
     icon: '/assets/brand/hubzilla.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       // rpost: f= is an empty placeholder; url is fetched and its preview appended to the body
       const url = new URL(`https://${instanceName}/rpost`)
@@ -325,6 +344,7 @@ const instanceConfigs = {
     icon: '/assets/brand/snac.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       // Mastodon-like /share. It is optional for the server admin to route it to snac.
       const url = new URL(`https://${instanceName}/share`)
@@ -353,6 +373,7 @@ const instanceConfigs = {
     icon: '/assets/brand/iceshrimp.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       // /share accepts title, text and url, but concatenates them without a
       // separator, so the URL goes into text ourselves
@@ -388,6 +409,7 @@ const instanceConfigs = {
     icon: '/assets/brand/taittsuu.png',
     availableParams: ['text', 'url'],
     availableVisibility: [],
+    counter: {},
     generateUrl: (instanceName, params) => {
       // https://taittsuu.com/share_link : only text
       const url = new URL('https://taittsuu.com/share')
@@ -400,8 +422,8 @@ const instanceConfigs = {
 
 export const useInstanceStore = defineStore('instance', {
   state: () => ({
-    instanceCache: [],
-    apiCache: new Map(), // API結果のキャッシュ
+    // API の結果のキャッシュ: 正規化したサーバー名 -> { type, detectedType, maxCharacters }
+    apiCache: new Map(),
     currentInstance: null,
     loading: false,
     error: null,
@@ -422,11 +444,12 @@ export const useInstanceStore = defineStore('instance', {
   },
 
   actions: {
-    getInstanceFromCache(instanceName) {
-      const cached = this.instanceCache.find(
-        item => item.instanceName === instanceName
-      )
-      return cached ? this.getInstanceConfig(cached.instanceType) : null
+    // currentInstance from a cache entry: { name, type, config, detectedType, maxCharacters }
+    setCurrentInstance(name, entry) {
+      const config = this.getInstanceConfig(entry.type)
+      this.error = config ? null : 'unsupportedServer'
+      this.currentInstance = { name, ...entry, config }
+      return this.currentInstance
     },
 
     async fetchInstanceInfo(instanceName) {
@@ -442,15 +465,7 @@ export const useInstanceStore = defineStore('instance', {
 
       // Check API cache first
       if (this.apiCache.has(cleanInstanceName)) {
-        const cachedType = this.apiCache.get(cleanInstanceName)
-        const config = this.getInstanceConfig(cachedType)
-        this.error = config ? null : 'unsupportedServer'
-        this.currentInstance = {
-          name: cleanInstanceName,
-          type: cachedType,
-          config
-        }
-        return this.currentInstance
+        return this.setCurrentInstance(cleanInstanceName, this.apiCache.get(cleanInstanceName))
       }
 
       // Cancel previous request if exists
@@ -468,27 +483,6 @@ export const useInstanceStore = defineStore('instance', {
       this.error = null
 
       try {
-        // Check static cache
-        const cachedInfo = this.getInstanceFromCache(cleanInstanceName)
-        if (cachedInfo) {
-          // Check if this is still the latest request
-          if (requestId !== this.currentRequestId) {
-            return null // Ignore outdated request
-          }
-
-          // Add to API cache
-          this.apiCache.set(cleanInstanceName, cachedInfo.name)
-
-          this.currentInstance = {
-            name: cleanInstanceName,
-            type: cachedInfo.name,
-            config: cachedInfo
-          }
-          this.loading = false
-          this.currentController = null
-          return this.currentInstance
-        }
-
         // Fetch from API (same-origin; nginx proxies /api/ to the upstream)
         const response = await axios.get(
           `/api/v2/instances/${encodeURIComponent(cleanInstanceName)}`,
@@ -504,33 +498,20 @@ export const useInstanceStore = defineStore('instance', {
         }
 
         const apiType = response.data?.type
-        const config = this.getInstanceConfig(apiType)
-        const instanceType = config ? apiType : INSTANCE_TYPES.ERROR
-
-        if (config) {
-          this.instanceCache.push({
-            instanceName: cleanInstanceName,
-            instanceType
-          })
-        } else {
-          // The API recognized the server (e.g. gotosocial) but we have no
-          // share page for it
-          this.error = 'unsupportedServer'
+        const supported = !!this.getInstanceConfig(apiType)
+        const entry = {
+          type: supported ? apiType : INSTANCE_TYPES.ERROR,
+          // The type the API recognized (e.g. gotosocial) where we have no share page for it
+          detectedType: supported || !apiType ? null : apiType,
+          maxCharacters: response.data?.max_characters ?? null
         }
 
         // Add to API cache (including unknown types to avoid repeated requests)
-        this.apiCache.set(cleanInstanceName, instanceType)
-
-        this.currentInstance = {
-          name: cleanInstanceName,
-          type: instanceType,
-          config,
-          detectedType: config || !apiType ? null : apiType
-        }
+        this.apiCache.set(cleanInstanceName, entry)
 
         this.loading = false
         this.currentController = null
-        return this.currentInstance
+        return this.setCurrentInstance(cleanInstanceName, entry)
       } catch (error) {
         // Don't update state if request was aborted or outdated
         if (error.name === 'AbortError' || error.name === 'CanceledError' || requestId !== this.currentRequestId) {
