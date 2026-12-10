@@ -109,110 +109,144 @@
   },
   "howto": {
     "title": "How to Use",
-    "description": "Ways to use AnyPost.dev",
+    "question": "How do you want to use it?",
+    "tabs": {
+      "share": {
+        "label": "Share a page",
+        "description": "Post the page you are viewing in a few taps. Pick the way you like."
+      },
+      "embed": {
+        "label": "Add a button to your site",
+        "description": "Put a share button on your blog or site so that your visitors can post. Pick the way you like to set it up."
+      }
+    },
+    "thisDevice": "Recommended",
+    "phases": {
+      "setup": "Install (one-time setup)",
+      "use": "How to share"
+    },
+    "methods": {
+      "ios": {
+        "title": "iOS Shortcut",
+        "summary": "iPhone and iPad only"
+      },
+      "android": {
+        "title": "Android share menu",
+        "summary": "Android phones and tablets only"
+      },
+      "bookmarklet": {
+        "title": "Bookmarklet",
+        "summary": "Every browser, on a PC or a phone"
+      },
+      "button": {
+        "title": "Add a ready-made button",
+        "summary": "Pick a design and paste the code"
+      },
+      "link": {
+        "title": "Make your own button",
+        "summary": "Customize it in detail with parameters (for developers)"
+      }
+    },
+    "bookmarklet": {
+      "description": "Save it as a bookmark, and you can share the page you are viewing at any time, on a computer or a phone.",
+      "serverLabel": "Server to post to (optional)",
+      "serverPlaceholder": "e.g. mastodon.social",
+      "serverHelp": "If you enter one, it goes straight to that server's post screen every time. If you leave it empty, you enter the server each time (the last one you posted to is remembered).",
+      "codeLabel": "Bookmarklet",
+      "setup": {
+        "steps": [
+          "Copy the code above.",
+          "Create a new bookmark in your browser and paste the code as its URL."
+        ],
+        "mobile": "In Safari on iOS, you may need to create a normal bookmark on any page first, then edit it and replace its URL with the bookmarklet above."
+      },
+      "use": {
+        "steps": [
+          "On the page you want to share, open that bookmark."
+        ],
+        "mobile": "In Chrome on Android, type the bookmark's name in the address bar and pick it from the suggestions to post."
+      }
+    },
     "android": {
-      "title": "Use from the Share Menu on Android",
       "description": "Add AnyPost to your Home screen (install it), and it shows up in the share menu of Chrome and other apps.",
-      "steps": {
-        "step1": "1. Open this site in Chrome on Android and choose \"Add to Home screen\" or \"Install app\" from the menu (︙). That's all the setup.",
-        "step2": "2. In the page or app you want to share from, tap the share button and choose \"AnyPost\".",
-        "step3": "3. The share screen opens: pick your server and post. The server you used last time is remembered."
+      "setup": {
+        "steps": [
+          "Open this site in Chrome on Android and choose \"Add to Home screen\" or \"Install app\" from the menu (︙)."
+        ]
+      },
+      "use": {
+        "steps": [
+          "In the page or app you want to share from, tap the share button and choose \"AnyPost\".",
+          "The share screen opens: pick the server to post to and tap \"Post!\" (the server you used last time is remembered).",
+          "Post on the screen that opens."
+        ]
       }
     },
     "ios": {
-      "title": "Use from the Share Button on iPhone / iPad",
       "description": "Add the shortcut, and you can share the page you are viewing to AnyPost from the share button in Safari and other apps.",
       "addButton": "Add the Shortcut",
-      "steps": {
-        "step1": "1. Open the button above on your iPhone or iPad and tap \"Add Shortcut\". That's all the setup.",
-        "step2": "2. On the page you want to share, tap the share button and choose \"anypostで共有\".",
-        "step3": "3. Enter the server you post to, and its post screen opens. From the second time on, the last server is filled in."
+      "setup": {
+        "steps": [
+          "Open the button below on your iPhone or iPad and tap \"Add Shortcut\"."
+        ]
+      },
+      "use": {
+        "steps": [
+          "On the page you want to share, tap the share button and choose \"anypostで共有\".",
+          "Enter the name of the server to post to in the dialog that appears (the server you used last time is remembered).",
+          "Post on the screen that opens."
+        ]
       },
       "notes": {
-        "requirement": "Requires iOS / iPadOS 27 or later.",
-        "login": "The post screen opens in your default browser (usually Safari). If you are not signed in to your server there, you need to sign in the first time.",
-        "title": "The page title is added to the post text. When you share from an app other than Safari (such as Chrome), the shortcut loads the page to get its title, so iOS asks whether to allow the connection the first time for each site."
-      }
-    },
-    "browser": {
-      "title": "Use in Browser",
-      "or": "OR",
-      "bookmarklet": {
-        "title": "Register Bookmarklet",
-        "description": "Use your browser's bookmark feature to easily share from any page.",
-        "codeLabel": "Bookmarklet Code",
-        "steps": {
-          "step1": "1. Copy the code above",
-          "step2": "2. Create a new bookmark in your browser and paste it as the URL",
-          "step3": "3. Click the bookmark on any page you want to share",
-          "step4": "4. On the share page that opens, enter your target server name to share"
-        }
-      },
-      "serverSpecific": {
-        "title": "Register Server-Specific Bookmarklet",
-        "description": "Create a bookmarklet with your preferred server pre-selected to skip server selection.",
-        "serverLabel": "Target Server Name",
-        "serverPlaceholder": "e.g., mastodon.social",
-        "codeLabel": "Bookmarklet",
-        "steps": {
-          "step1": "1. Enter your server name in the field above",
-          "step2": "2. Copy the generated bookmarklet",
-          "step3": "3. Create a new bookmark in your browser and paste it as the URL",
-          "step4": "4. Click the bookmark on any page you want to share!"
-        }
+        "requirement": "This shortcut works only on iOS / iPadOS 27 or later.",
+        "login": "You are asked to allow the connection to anypost.dev.",
+        "title": "When you share from a browser other than Safari (such as Chrome), the limits of iOS Shortcuts mean the shared page has to be loaded again, so you are asked to allow the connection to that site."
       }
     },
     "website": {
-      "title": "Add Button to Your Web Site / Blog",
       "shareButton": {
-        "title": "Add a Share Button",
-        "description": "Paste the following code into your blog or website.",
-        "codeLabel": "HTML Code",
-        "preview": "Preview"
+        "description": "Choose a design you like, then paste the HTML code that appears into your blog or website.",
+        "codeLabel": "HTML Code"
       },
       "designSelection": "Select Design",
+      "groups": {
+        "general": "General",
+        "names": "Where you can post (names)",
+        "logos": "Where you can post (logos)"
+      },
       "designs": {
-        "defaultBlue": {
-          "name": "Default Blue",
-          "description": "Original blue design"
+        "standard": {
+          "name": "Blue"
         },
-        "orangeEnergy": {
-          "name": "Orange Energy",
-          "description": "Energetic orange design"
+        "serviceNames": {
+          "name": "Blue Motion"
         },
-        "socialIcons": {
-          "name": "Social Icons",
-          "description": "Light design showing supported service icons"
+        "orange": {
+          "name": "Orange Glow"
         },
-        "socialIconsDark": {
-          "name": "Social Icons (Dark)",
-          "description": "Dark design showing supported service icons"
+        "compact": {
+          "name": "Compact"
         },
-        "minimalDark": {
-          "name": "Minimal Dark",
-          "description": "Simple and compact dark design"
+        "iconsLight": {
+          "name": "White"
         },
-        "purpleDynamic": {
-          "name": "Purple Dynamic",
-          "description": "Dynamic purple design with rotating service names"
+        "iconsDark": {
+          "name": "Black"
         },
-        "glassMorphism": {
-          "name": "Glassmorphism",
-          "description": "Modern frosted-glass semi-transparent design"
-        },
-        "socialIconsRow": {
-          "name": "Social Icons Bar",
-          "description": "Icon-only design with supported service icons in a row"
+        "iconBar": {
+          "name": "Pink Parade"
         }
       },
-      "customButton": {
-        "title": "(For Developers)　Customize Button to Your Site",
-        "description": "You can customize post content and destination by adding the following query strings to https://anypost.dev/share."
-      }
+      "labelInput": "Button text",
+      "labels": {
+        "share": "Share",
+        "post": "Post",
+        "shareExclaimed": "Share!"
+      },
+      "iconSelection": "Icons to show"
     },
     "developer": {
-      "title": "Custom Development (For Developers)",
-      "description": "You can customize post content and destination by adding the following query strings to https://anypost.dev/share.",
+      "description": "To design the button freely, make your own button or link that points to https://anypost.dev/share. Add the parameters (query strings) below to that URL, and the share screen opens with the post text and destination already filled in. To let visitors share the page they are viewing, put its URL in s.",
       "table": {
         "parameter": "Parameter",
         "description": "Description",
@@ -235,11 +269,12 @@
       "notes": {
         "title": "Important Notes",
         "optional": "All parameters are optional. However, when enabling auto-redirect, the target server name is required.",
-        "compatibility": "Not all parameters are supported by all posting destinations. Some parameters may be ignored depending on the platform.",
-        "mastodonExample": "Example: Hashtags parameter is ignored on Mastodon. Therefore, if you watn to include hashtags, it should be included to the post content parameter.",
+        "compatibility": "Some destinations do not support some of the parameters. There, those parameters are ignored.",
+        "mastodonExample": "Example: Mastodon ignores hashtags (h). Consider putting the hashtags in the post content (t).",
         "visibility": "Visibility settings are only supported by Mastodon and Misskey. Mastodon supports public/unlisted/private/direct, while Misskey supports public/home/followers/specified."
       }
-    }
+    },
+    "tryIt": "No setup needed: paste a URL or some text and give it a try."
   },
   "privacy": {
     "title": "Privacy Policy"
