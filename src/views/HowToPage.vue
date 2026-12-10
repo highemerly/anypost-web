@@ -34,7 +34,7 @@
       </button>
     </div>
     <!-- Where you can post: kept small next to the description, it opens the same dialog as on the share page -->
-    <p class="mb-4 text-sm text-gray-500 text-center">
+    <p class="mb-4 text-sm text-gray-500">
       {{ $t(`howto.tabs.${tab}.description`) }}
       <button
         type="button"
@@ -205,86 +205,96 @@
 
           <template v-else-if="m.key === 'button'">
             <p class="text-gray-600 mb-4">{{ $t('howto.website.shareButton.description') }}</p>
-            <p class="text-sm font-medium text-gray-700 mb-2">{{ $t('howto.website.designSelection') }}</p>
             <!-- A div, not a <button>: the preview contains the design's own <a> -->
-            <div role="radiogroup" :aria-label="$t('howto.website.designSelection')" class="space-y-4 mb-4">
+            <div role="radiogroup" :aria-label="$t('howto.website.designSelection')" class="space-y-4">
               <div v-for="group in DESIGN_GROUPS" :key="group.key">
                 <p class="mb-2 text-xs font-medium text-gray-500">{{ $t(`howto.website.groups.${group.key}`) }}</p>
                 <div class="grid grid-cols-1 gap-2">
+                  <!--
+                    One box per design. The top is the radio (name and preview); the selected design's
+                    settings and its HTML open below it, in the same box. They sit outside the radio so
+                    that its Space/Enter keys and clicks stay out of the text field and the buttons.
+                  -->
                   <div
                     v-for="key in group.designs"
                     :key="key"
-                    role="radio"
-                    tabindex="0"
-                    :aria-checked="selectedDesign === key"
-                    class="p-3 border rounded-lg cursor-pointer transition-colors hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                    class="border rounded-lg transition-colors"
                     :class="selectedDesign === key ? 'border-blue-500 bg-blue-50' : 'border-gray-200'"
-                    @click="selectedDesign = key"
-                    @keydown.enter.prevent="selectedDesign = key"
-                    @keydown.space.prevent="selectedDesign = key"
                   >
-                    <!-- Phones: the preview under the text (the icon bar is too wide to sit beside it) -->
-                    <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-                      <p class="min-w-0 font-medium text-gray-900">{{ $t(`howto.website.designs.${key}.name`) }}</p>
-                      <!-- Preview only: inert so its link is neither clicked nor focused from here -->
-                      <div class="shrink-0 max-w-full overflow-hidden" inert v-html="designCode(key)"></div>
+                    <div
+                      role="radio"
+                      tabindex="0"
+                      :aria-checked="selectedDesign === key"
+                      class="p-3 rounded-lg cursor-pointer transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500"
+                      :class="{ 'hover:bg-gray-50': selectedDesign !== key }"
+                      @click="selectedDesign = key"
+                      @keydown.enter.prevent="selectedDesign = key"
+                      @keydown.space.prevent="selectedDesign = key"
+                    >
+                      <!-- Phones: the preview under the name (the icon bar is too wide to sit beside it) -->
+                      <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                        <p class="min-w-0 font-medium text-gray-900">{{ $t(`howto.website.designs.${key}.name`) }}</p>
+                        <!-- Preview only: inert so its link is neither clicked nor focused from here -->
+                        <div class="shrink-0 max-w-full overflow-hidden" inert v-html="designCode(key)"></div>
+                      </div>
+                    </div>
+                    <div v-if="selectedDesign === key" class="px-3 pb-3 space-y-3">
+                      <!-- Every design with text: what the button says -->
+                      <div v-if="LABEL_OF[key]">
+                        <label for="button-label" class="block mb-1 text-sm font-medium text-gray-700">{{ $t('howto.website.labelInput') }}</label>
+                        <input
+                          id="button-label"
+                          v-model="selectedLabel"
+                          type="text"
+                          maxlength="30"
+                          autocomplete="off"
+                          class="w-full sm:w-64 px-3 py-2 bg-white border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        />
+                      </div>
+                      <!-- The logo designs: which service icons the button shows -->
+                      <div v-if="ICON_LIST_OF[key]">
+                        <p id="icon-picker-label" class="mb-1 text-sm font-medium text-gray-700">{{ $t('howto.website.iconSelection') }}</p>
+                        <div role="group" aria-labelledby="icon-picker-label" class="flex flex-wrap gap-2">
+                          <button
+                            v-for="icon in SHARE_BUTTON_ICONS"
+                            :key="icon.key"
+                            type="button"
+                            :aria-pressed="pickedIcons[ICON_LIST_OF[key]].includes(icon.key)"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-sm transition-colors"
+                            :class="pickedIcons[ICON_LIST_OF[key]].includes(icon.key)
+                              ? 'border-blue-500 bg-blue-100 text-blue-800'
+                              : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'"
+                            @click="togglePickedIcon(ICON_LIST_OF[key], icon.key)"
+                          >
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path :d="icon.path" /></svg>
+                            {{ icon.name }}
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label for="button-code" class="block mb-1 text-sm font-medium text-gray-700">
+                          {{ $t('howto.website.shareButton.codeLabel') }}
+                        </label>
+                        <div class="relative">
+                          <textarea
+                            id="button-code"
+                            :value="currentShareButtonCode"
+                            readonly
+                            rows="5"
+                            class="w-full px-3 py-2 pr-20 border border-gray-300 rounded-md bg-white text-xs font-mono"
+                          ></textarea>
+                          <button
+                            type="button"
+                            class="absolute top-2 right-2 px-3 py-1 text-xs bg-blue-600 text-white rounded-sm hover:bg-blue-700 transition-colors"
+                            @click="copy(currentShareButtonCode)"
+                          >
+                            {{ $t('common.copy') }}
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-            <!-- Every design with text: what the button says -->
-            <div v-if="LABEL_OF[selectedDesign]" class="mb-4">
-              <label for="button-label" class="block mb-1 text-sm font-medium text-gray-700">{{ $t('howto.website.labelInput') }}</label>
-              <input
-                id="button-label"
-                v-model="selectedLabel"
-                type="text"
-                maxlength="30"
-                autocomplete="off"
-                class="w-full sm:w-64 px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
-            <!-- Only for the icon designs: which service icons the button shows -->
-            <div v-if="selectedIconList" class="mb-4">
-              <p id="icon-picker-label" class="text-sm font-medium text-gray-700">{{ $t('howto.website.iconSelection') }}</p>
-              <p class="mb-2 text-xs text-gray-500">{{ $t('howto.website.iconSelectionHelp') }}</p>
-              <div role="group" aria-labelledby="icon-picker-label" class="flex flex-wrap gap-2">
-                <button
-                  v-for="icon in SHARE_BUTTON_ICONS"
-                  :key="icon.key"
-                  type="button"
-                  :aria-pressed="pickedIcons[selectedIconList].includes(icon.key)"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-sm transition-colors"
-                  :class="pickedIcons[selectedIconList].includes(icon.key)
-                    ? 'border-blue-500 bg-blue-50 text-blue-800'
-                    : 'border-gray-300 text-gray-600 hover:bg-gray-50'"
-                  @click="togglePickedIcon(selectedIconList, icon.key)"
-                >
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path :d="icon.path" /></svg>
-                  {{ icon.name }}
-                </button>
-              </div>
-            </div>
-            <div class="bg-gray-50 rounded-lg p-3">
-              <label for="button-code" class="block text-sm font-medium text-gray-700 mb-2">
-                {{ $t('howto.website.shareButton.codeLabel') }}
-              </label>
-              <div class="relative">
-                <textarea
-                  id="button-code"
-                  :value="currentShareButtonCode"
-                  readonly
-                  rows="6"
-                  class="w-full px-3 py-2 pr-20 border border-gray-300 rounded-md bg-white text-xs font-mono"
-                ></textarea>
-                <button
-                  type="button"
-                  class="absolute top-2 right-2 px-3 py-1 text-xs bg-blue-600 text-white rounded-sm hover:bg-blue-700 transition-colors"
-                  @click="copy(currentShareButtonCode)"
-                >
-                  {{ $t('common.copy') }}
-                </button>
               </div>
             </div>
           </template>
@@ -452,12 +462,13 @@ const DESIGN_GROUPS = [
   { key: 'logos', designs: ['iconsLight', 'iconsDark', 'iconBar'] }
 ]
 
-// The text on the button: "Share" on most, "Share!" on the icon buttons (the icon bar has no text).
+// The text on the button: "Share" on most, "Post" over the scrolling service names, "Share!" on
+// the icon buttons (the icon bar has no text). Each kind keeps its own edits.
 // Until someone edits it, it is the page language's word (howto.website.labels). It goes into HTML
 // that people paste (and into the preview's v-html), so it is escaped.
 const LABEL_OF = {
   standard: 'share',
-  serviceNames: 'share',
+  serviceNames: 'post',
   orange: 'share',
   compact: 'share',
   iconsLight: 'shareExclaimed',
@@ -526,7 +537,6 @@ const designCode = (key) => {
 }
 
 const selectedDesign = ref('standard')
-const selectedIconList = computed(() => ICON_LIST_OF[selectedDesign.value])
 const selectedLabel = computed({
   get: () => labelOf(LABEL_OF[selectedDesign.value]),
   set: (text) => {

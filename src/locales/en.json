@@ -205,7 +205,7 @@
     },
     "website": {
       "shareButton": {
-        "description": "Paste the following code into your blog or website.",
+        "description": "Choose a design you like, then paste the HTML code that appears into your blog or website.",
         "codeLabel": "HTML Code"
       },
       "designSelection": "Select Design",
@@ -240,10 +240,10 @@
       "labelInput": "Button text",
       "labels": {
         "share": "Share",
+        "post": "Post",
         "shareExclaimed": "Share!"
       },
-      "iconSelection": "Icons to show",
-      "iconSelectionHelp": "They appear in the order you pick them. Tap one again to take it off."
+      "iconSelection": "Icons to show"
     },
     "developer": {
       "description": "To design the button freely, make your own button or link that points to https://anypost.dev/share. Add the parameters (query strings) below to that URL, and the share screen opens with the post text and destination already filled in. To let visitors share the page they are viewing, put its URL in s.",

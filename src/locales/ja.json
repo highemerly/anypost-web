@@ -205,7 +205,7 @@
     },
     "website": {
       "shareButton": {
-        "description": "以下のコードをあなたのブログや Web サイトに貼り付けてください。",
+        "description": "すきなデザインを選択し、表示された HTML コードをあなたのブログや Web サイトに貼り付けてください。",
         "codeLabel": "HTML コード"
       },
       "designSelection": "デザインを選択",
@@ -240,10 +240,10 @@
       "labelInput": "ボタンの文字",
       "labels": {
         "share": "シェア",
+        "post": "投稿する",
         "shareExclaimed": "シェア！"
       },
-      "iconSelection": "表示するアイコン",
-      "iconSelectionHelp": "押された順番に並びます。"
+      "iconSelection": "表示するアイコン"
     },
     "developer": {
       "description": "ボタンのデザインを自由に決めたい場合は、ボタンやリンクを自分で作り、リンク先を https://anypost.dev/share にします。その URL に以下のパラメータ（クエリ文字列）を付けると、開いた共有画面に投稿内容や投稿先をあらかじめ入れておけます。閲覧中のページを共有してもらうには、s にそのページの URL を入れます。",
