@@ -30,37 +30,37 @@
     </section>
 
     <!-- Supported Services Section -->
-    <section class="py-16 bg-white">
+    <section class="py-16 bg-card">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <h2 class="text-3xl font-extrabold text-gray-900 mb-4">
+          <h2 class="text-3xl font-extrabold text-foreground mb-4">
             {{ $t('top.supportedServices.title') }}
           </h2>
-          <p class="text-lg text-gray-600">
+          <p class="text-lg text-muted-foreground">
             {{ $t('top.supportedServices.description') }}
           </p>
         </div>
 
         <!-- Fediverse Services -->
         <div class="mb-16">
-          <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">
+          <h3 class="text-2xl font-bold text-center text-foreground mb-8">
             {{ $t('top.supportedServices.fediverse.title') }}
           </h3>
           <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-8">
             <div
               v-for="service in fediverseServices"
               :key="service.name"
-              class="flex flex-col items-center p-6 rounded-lg hover:bg-gray-50 transition-colors group"
+              class="flex flex-col items-center p-6 rounded-lg hover:bg-muted transition-colors group"
             >
               <div class="w-20 h-20 mb-4 flex items-center justify-center">
                 <img
                   :src="service.icon"
                   :alt="service.name"
-                  class="w-16 h-16 object-contain"
+                  class="w-16 h-16 object-contain logo"
                   @error="handleImageError"
                 />
               </div>
-              <span class="text-sm font-medium text-gray-700 capitalize text-center">
+              <span class="text-sm font-medium text-body capitalize text-center">
                 {{ service.displayName }}
               </span>
             </div>
@@ -69,24 +69,24 @@
 
         <!-- Non-Fediverse Services -->
         <div>
-          <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">
+          <h3 class="text-2xl font-bold text-center text-foreground mb-8">
             {{ $t('top.supportedServices.traditional.title') }}
           </h3>
           <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-8">
             <div
               v-for="service in traditionalServices"
               :key="service.name"
-              class="flex flex-col items-center p-6 rounded-lg hover:bg-gray-50 transition-colors group"
+              class="flex flex-col items-center p-6 rounded-lg hover:bg-muted transition-colors group"
             >
               <div class="w-20 h-20 mb-4 flex items-center justify-center">
                 <img
                   :src="service.icon"
                   :alt="service.name"
-                  class="w-16 h-16 object-contain"
+                  class="w-16 h-16 object-contain logo"
                   @error="handleImageError"
                 />
               </div>
-              <span class="text-sm font-medium text-gray-700 text-center">
+              <span class="text-sm font-medium text-body text-center">
                 {{ service.displayName }}
               </span>
             </div>
@@ -97,7 +97,7 @@
         <div class="mt-12 text-center">
           <router-link
             to="/services"
-            class="inline-flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium"
+            class="inline-flex items-center text-link hover:text-link-hover text-sm font-medium"
           >
             {{ $t('top.supportedServices.viewAllServices') }}
             <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,10 +109,10 @@
     </section>
 
     <!-- Features Section -->
-    <section class="py-16 bg-gray-50">
+    <section class="py-16 bg-background">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center">
-          <h2 class="text-3xl font-extrabold text-gray-900">
+          <h2 class="text-3xl font-extrabold text-foreground">
             {{ $t('top.features.title') }}
           </h2>
         </div>
@@ -126,10 +126,10 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14-4H3m16 8H5" />
                 </svg>
               </div>
-              <h3 class="mt-6 text-lg font-medium text-gray-900">
+              <h3 class="mt-6 text-lg font-medium text-foreground">
                 {{ $t('top.features.multiPlatform.title') }}
               </h3>
-              <p class="mt-2 text-base text-gray-500">
+              <p class="mt-2 text-base text-subtle">
                 {{ $t('top.features.multiPlatform.description') }}
               </p>
             </div>
@@ -141,10 +141,10 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               </div>
-              <h3 class="mt-6 text-lg font-medium text-gray-900">
+              <h3 class="mt-6 text-lg font-medium text-foreground">
                 {{ $t('top.features.privacy.title') }}
               </h3>
-              <p class="mt-2 text-base text-gray-500">
+              <p class="mt-2 text-base text-subtle">
                 {{ $t('top.features.privacy.description') }}
               </p>
             </div>
@@ -154,11 +154,11 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="bg-white">
+    <section class="bg-card">
       <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
-        <h2 class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+        <h2 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           <span class="block">Ready to start sharing?</span>
-          <span class="block text-blue-600">Try AnyPost.dev today.</span>
+          <span class="block text-link">Try AnyPost.dev today.</span>
         </h2>
         <div class="mt-8 flex lg:mt-0 lg:shrink-0">
           <div class="inline-flex rounded-md shadow-sm">

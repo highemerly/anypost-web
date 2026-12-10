@@ -14,17 +14,17 @@
 -->
 <template>
   <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-    <article class="max-w-none text-gray-700 leading-relaxed [overflow-wrap:anywhere]">
-      <h1 class="text-3xl font-bold text-gray-900 mb-6">
+    <article class="max-w-none text-body leading-relaxed [overflow-wrap:anywhere]">
+      <h1 class="text-3xl font-bold text-foreground mb-6">
         {{ $t('privacy.title') }}
       </h1>
 
-      <p class="text-sm text-gray-500 mb-4">
+      <p class="text-sm text-subtle mb-4">
         最終更新日: 2026年12月6日
       </p>
 
-      <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
-        <p class="text-blue-800 font-medium">
+      <div class="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-lg p-4 mb-8">
+        <p class="text-blue-800 dark:text-blue-200 font-medium">
           <span class="font-semibold">English follows below</span> / このプライバシーポリシーの英語版は下部に記載しています。<br>
           ただし、原文は日本語版であり、英語版と齟齬がある場合は日本語版が優先されます。また、本ポリシーは日本の法律に基づいて解釈されます。
         </p>
@@ -34,7 +34,7 @@
         AnyPost（以下「本サービス」）は、個人情報保護法をはじめとする関連法令を遵守し、本サービスを利用する全ての方（以下「ユーザー」）の個人情報を適切に取り扱います。そのために、以下のとおりプライバシーポリシーを定めます。本サービスの運営者を以下「管理者」といいます。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         個人情報とは
       </h2>
       <p class="mb-3">
@@ -44,14 +44,14 @@
         このほか、IPアドレスやブラウザに関する情報（User-Agent など）のように、それだけでは特定の個人を識別できない情報も、本ポリシーでは個人情報と同様に取り扱います。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         収集する個人情報、その収集方法と利用目的
       </h2>
       <p>
         本サービスにはアカウント登録・ログインの機能がなく、投稿先のサービスのアカウント情報・認証情報・投稿履歴や、投稿内容は収集しません。HTTPアクセスによって収集する情報などは、「共通基盤における情報の取扱い」のとおりです。本サービス自身は、以下の情報を収集します。
       </p>
 
-      <h3 class="text-xl font-medium text-gray-900 mt-6 mb-3">
+      <h3 class="text-xl font-medium text-foreground mt-6 mb-3">
         ユーザーに入力していただく情報
       </h3>
       <p class="mb-2">
@@ -67,50 +67,50 @@
         なお、共有画面を、投稿するテキスト・URL・ハッシュタグなどを含むURL（例: 他のサイトの共有ボタンから開くURL）で開いた場合、それらはリクエスト先URLの一部として記録されます。このURLはHTTPアクセスによって収集される情報であるため、「共通基盤における情報の取扱い」に記載のとおり取り扱います。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         Cookieとブラウザ内の保存領域の使用
       </h2>
       <p class="mb-3">
         本サービスは、以下の情報をブラウザ内の保存領域（localStorage）に保存します。これらは保存されているだけでは本サービスのサーバーへ送信されません。
       </p>
       <div class="overflow-x-auto mb-4">
-        <table class="min-w-full text-sm border border-gray-200">
+        <table class="min-w-full text-sm border border-border">
           <caption class="sr-only">
             本サービスがブラウザ内の保存領域に保存する情報の一覧
           </caption>
-          <thead class="bg-gray-50">
+          <thead class="bg-muted">
             <tr>
-              <th class="border border-gray-200 px-3 py-2 text-left">
+              <th class="border border-border px-3 py-2 text-left">
                 名前
               </th>
-              <th class="border border-gray-200 px-3 py-2 text-left">
+              <th class="border border-border px-3 py-2 text-left">
                 目的
               </th>
-              <th class="border border-gray-200 px-3 py-2 text-left">
+              <th class="border border-border px-3 py-2 text-left">
                 保存する条件
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="border border-gray-200 px-3 py-2">
+              <td class="border border-border px-3 py-2">
                 locale
               </td>
-              <td class="border border-gray-200 px-3 py-2">
+              <td class="border border-border px-3 py-2">
                 表示言語の設定を記憶するため
               </td>
-              <td class="border border-gray-200 px-3 py-2">
+              <td class="border border-border px-3 py-2">
                 言語を切り替えたとき
               </td>
             </tr>
             <tr>
-              <td class="border border-gray-200 px-3 py-2">
+              <td class="border border-border px-3 py-2">
                 lastUsedServer
               </td>
-              <td class="border border-gray-200 px-3 py-2">
+              <td class="border border-border px-3 py-2">
                 前回使用した投稿先サーバー名を記憶し、入力を省略できるようにするため
               </td>
-              <td class="border border-gray-200 px-3 py-2">
+              <td class="border border-border px-3 py-2">
                 投稿の操作をしたとき
               </td>
             </tr>
@@ -121,18 +121,18 @@
         記憶した投稿先サーバー名は、共有画面の「過去使ったサーバーの記録を削除する」からいつでも削除できます。本サービスはCookieを使用しません。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         外部サービスへの情報提供
       </h2>
 
-      <h3 class="text-xl font-medium text-gray-900 mt-6 mb-3">
+      <h3 class="text-xl font-medium text-foreground mt-6 mb-3">
         投稿先のサービス（Mastodon・Misskey などのサーバー、X・Bluesky などのサービス）
       </h3>
       <p>
         ユーザーが投稿の操作をした際、ユーザーのブラウザは、入力したテキスト・URL・ハッシュタグ・公開範囲を含む、投稿先のサービスの共有画面を開きます。投稿先のサービスでの取り扱いは、各サービスのプライバシーポリシーをご参照ください。また、投稿先サーバーの種類を判定する際、本サービスのサーバーから投稿先サーバーへ問い合わせますが、この問い合わせにユーザーの情報は含めません。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         共通基盤における情報の取扱い
       </h2>
       <p>
@@ -140,11 +140,11 @@
           href="https://highemerly.net/privacy.html"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-blue-600 hover:text-blue-800 underline"
+          class="text-link hover:text-link-hover underline"
         >共通プライバシーポリシー</a>」に従います。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         第三者への提供
       </h2>
       <p class="mb-3">
@@ -157,7 +157,7 @@
         <li>個人情報保護法その他の法令で認められるとき</li>
       </ul>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         プライバシー保護、セキュリティ対策
       </h2>
       <p class="mb-3">
@@ -169,7 +169,7 @@
         <li>前回使用した投稿先サーバー名は、ユーザーのブラウザ内にのみ保存します</li>
       </ul>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         ユーザーの権利
       </h2>
       <p>
@@ -177,18 +177,18 @@
           href="https://highemerly.net/privacy.html"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-blue-600 hover:text-blue-800 underline"
+          class="text-link hover:text-link-hover underline"
         >共通プライバシーポリシー</a>」をご覧ください。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         プライバシーポリシーの変更
       </h2>
       <p>
         本ポリシーは変更されることがあります。重要な変更がある場合は、事前にサービス上でお知らせします。
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+      <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
         お問い合わせ
       </h2>
       <p>
@@ -196,22 +196,22 @@
           href="https://highemerly.net/contact.html"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-blue-600 hover:text-blue-800 underline"
+          class="text-link hover:text-link-hover underline"
         >こちら</a>からご連絡ください。
       </p>
 
       <!-- English Version -->
-      <div class="mt-16 pt-8 border-t border-gray-300">
-        <h1 class="text-3xl font-bold text-gray-900 mb-6">
+      <div class="mt-16 pt-8 border-t border-input">
+        <h1 class="text-3xl font-bold text-foreground mb-6">
           Privacy Policy (English)
         </h1>
 
-        <p class="text-sm text-gray-500 mb-8">
+        <p class="text-sm text-subtle mb-8">
           Last updated: December 6, 2026
         </p>
 
-        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-8">
-          <p class="text-yellow-800 font-medium">
+        <div class="bg-yellow-50 dark:bg-yellow-950/40 border border-yellow-200 dark:border-yellow-900 rounded-lg p-4 mb-8">
+          <p class="text-yellow-800 dark:text-yellow-200 font-medium">
             <span class="font-semibold">Notice:</span> This English version is provided for convenience only. The original Japanese version takes precedence in case of any discrepancies. This policy is governed by Japanese law.
           </p>
         </div>
@@ -220,7 +220,7 @@
           AnyPost ("this Service") complies with the Act on the Protection of Personal Information and other applicable laws, and appropriately handles the personal information of everyone who uses this Service ("Users"). To that end, we set out this privacy policy as follows. The operator of this Service is referred to as "the Administrator".
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           What is personal information
         </h2>
         <p class="mb-3">
@@ -230,14 +230,14 @@
           In addition, this policy treats information that cannot identify a specific individual on its own, such as an IP address or browser information (User-Agent and so on), in the same way as personal information.
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Personal information we collect, how we collect it, and why
         </h2>
         <p>
           This Service has no account registration or login, and does not collect your account information, credentials or posting history on the destination service, or the content of your posts. Information collected through HTTP access and so on is described in "Handling of information in the Common Infrastructure". This Service itself collects the following information.
         </p>
 
-        <h3 class="text-xl font-medium text-gray-900 mt-6 mb-3">
+        <h3 class="text-xl font-medium text-foreground mt-6 mb-3">
           Information you enter
         </h3>
         <p class="mb-2">
@@ -253,50 +253,50 @@
           If you open the share screen with a URL that contains the text, URL, hashtags, etc. to post (for example, a URL opened from a share button on another site), they are recorded as part of the requested URL. Because this URL is information collected through HTTP access, it is handled as described in "Handling of information in the Common Infrastructure".
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Use of cookies and browser storage
         </h2>
         <p class="mb-3">
           This Service stores the following in your browser's storage (localStorage). Merely being stored, they are not sent to this Service's server.
         </p>
         <div class="overflow-x-auto mb-4">
-          <table class="min-w-full text-sm border border-gray-200">
+          <table class="min-w-full text-sm border border-border">
             <caption class="sr-only">
               Data this Service stores in your browser's storage
             </caption>
-            <thead class="bg-gray-50">
+            <thead class="bg-muted">
               <tr>
-                <th class="border border-gray-200 px-3 py-2 text-left">
+                <th class="border border-border px-3 py-2 text-left">
                   Name
                 </th>
-                <th class="border border-gray-200 px-3 py-2 text-left">
+                <th class="border border-border px-3 py-2 text-left">
                   Purpose
                 </th>
-                <th class="border border-gray-200 px-3 py-2 text-left">
+                <th class="border border-border px-3 py-2 text-left">
                   When stored
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="border border-gray-200 px-3 py-2">
+                <td class="border border-border px-3 py-2">
                   locale
                 </td>
-                <td class="border border-gray-200 px-3 py-2">
+                <td class="border border-border px-3 py-2">
                   To remember your display language
                 </td>
-                <td class="border border-gray-200 px-3 py-2">
+                <td class="border border-border px-3 py-2">
                   When you switch the language
                 </td>
               </tr>
               <tr>
-                <td class="border border-gray-200 px-3 py-2">
+                <td class="border border-border px-3 py-2">
                   lastUsedServer
                 </td>
-                <td class="border border-gray-200 px-3 py-2">
+                <td class="border border-border px-3 py-2">
                   To remember the destination server you used last, so you can skip typing it
                 </td>
-                <td class="border border-gray-200 px-3 py-2">
+                <td class="border border-border px-3 py-2">
                   When you post
                 </td>
               </tr>
@@ -307,18 +307,18 @@
           You can delete the remembered destination server at any time with "Clear server history" on the share screen. This Service does not use cookies.
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Information provided to external services
         </h2>
 
-        <h3 class="text-xl font-medium text-gray-900 mt-6 mb-3">
+        <h3 class="text-xl font-medium text-foreground mt-6 mb-3">
           Destination services (servers such as Mastodon and Misskey, and services such as X and Bluesky)
         </h3>
         <p>
           When you post, your browser opens the destination service's share screen with the text, URL, hashtags and visibility you entered. Please refer to each service's privacy policy for how it handles them. When determining the type of the destination server, this Service's server queries the destination server, but the query contains no information about you.
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Handling of information in the Common Infrastructure
         </h2>
         <p>
@@ -326,11 +326,11 @@
             href="https://highemerly.net/privacy.html"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-blue-600 hover:text-blue-800 underline"
+            class="text-link hover:text-link-hover underline"
           >Common Privacy Policy</a>.
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Disclosure to third parties
         </h2>
         <p class="mb-3">
@@ -343,7 +343,7 @@
           <li>when otherwise permitted under the Act on the Protection of Personal Information or other laws</li>
         </ul>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Privacy protection and security
         </h2>
         <p class="mb-3">
@@ -355,7 +355,7 @@
           <li>The last-used destination server is stored only in your browser</li>
         </ul>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Users' rights
         </h2>
         <p>
@@ -363,18 +363,18 @@
             href="https://highemerly.net/privacy.html"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-blue-600 hover:text-blue-800 underline"
+            class="text-link hover:text-link-hover underline"
           >Common Privacy Policy</a>.
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Changes to this policy
         </h2>
         <p>
           This policy may be changed. For important changes, we will give notice on this Service in advance.
         </p>
 
-        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">
+        <h2 class="text-2xl font-semibold text-foreground mt-8 mb-4">
           Contact
         </h2>
         <p>
@@ -382,7 +382,7 @@
             href="https://highemerly.net/contact.html"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-blue-600 hover:text-blue-800 underline"
+            class="text-link hover:text-link-hover underline"
           >here</a>.
         </p>
       </div>

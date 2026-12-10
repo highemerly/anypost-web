@@ -2,25 +2,25 @@
   <div class="max-w-2xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <!-- Auto-redirect Modal -->
     <div v-if="autoRedirect && (isCheckingServer || countdown > 0)" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div class="bg-white rounded-lg p-8 max-w-md mx-4 text-center">
+      <div class="bg-card rounded-lg p-8 max-w-md mx-4 text-center">
         <div class="mb-4">
           <svg class="h-16 w-16 text-blue-500 mx-auto" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.414-1.414L11 9.586V6z" clip-rule="evenodd" />
           </svg>
         </div>
-        <h3 class="text-lg font-medium text-gray-900 mb-2">
+        <h3 class="text-lg font-medium text-foreground mb-2">
           {{ $t('share.autoRedirectTitle') }}
         </h3>
-        <p v-if="isCheckingServer" class="text-sm text-gray-600 mb-4">
+        <p v-if="isCheckingServer" class="text-sm text-muted-foreground mb-4">
           {{ $t('share.autoRedirectChecking') }}
         </p>
-        <p v-else class="text-sm text-gray-600 mb-4">
+        <p v-else class="text-sm text-muted-foreground mb-4">
           {{ countdown }}{{ $t('share.autoRedirectMessage') }}
         </p>
         <div v-if="isCheckingServer" class="flex justify-center">
           <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
         </div>
-        <div v-else class="w-full bg-gray-200 rounded-full h-2">
+        <div v-else class="w-full bg-track rounded-full h-2">
           <div class="bg-blue-600 h-2 rounded-full transition-all duration-1000" :style="{ width: `${((3 - countdown) / 2) * 100}%` }"></div>
         </div>
       </div>
@@ -28,16 +28,16 @@
 
     <!-- Error Modal for missing instance when auto-redirect -->
     <div v-if="showAutoRedirectError" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div class="bg-white rounded-lg p-8 max-w-md mx-4 text-center">
+      <div class="bg-card rounded-lg p-8 max-w-md mx-4 text-center">
         <div class="mb-4">
           <svg class="h-16 w-16 text-red-500 mx-auto" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
           </svg>
         </div>
-        <h3 class="text-lg font-medium text-red-900 mb-2">
+        <h3 class="text-lg font-medium text-red-900 dark:text-red-200 mb-2">
           {{ $t('share.autoRedirectErrorTitle') }}
         </h3>
-        <p class="text-sm text-red-600 mb-4">
+        <p class="text-sm text-red-600 dark:text-red-400 mb-4">
           {{ $t('share.autoRedirectError') }}
         </p>
         <button
@@ -49,13 +49,13 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow-md p-6">
-      <p class="text-gray-600 mb-8">
+    <div class="bg-card rounded-lg shadow-md p-6">
+      <p class="text-muted-foreground mb-8">
         {{ $t('share.subtitle') }}
       </p>
 
       <!-- Query Parameters Loaded Notice -->
-      <div v-if="hasQueryParams" class="mb-6 p-4 bg-green-50 border border-green-200 rounded-md">
+      <div v-if="hasQueryParams" class="mb-6 p-4 bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-900 rounded-md">
         <div class="flex">
           <div class="shrink-0">
             <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
@@ -63,7 +63,7 @@
             </svg>
           </div>
           <div class="ml-3">
-            <h3 class="text-sm font-medium text-green-800">
+            <h3 class="text-sm font-medium text-green-800 dark:text-green-200">
               {{ $t('share.autoPostLoaded') }}
             </h3>
           </div>
@@ -71,7 +71,7 @@
       </div>
 
       <!-- Server Name Required Notice -->
-      <div v-if="!formData.instanceName.trim()" class="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+      <div v-if="!formData.instanceName.trim()" class="mb-6 p-4 bg-yellow-50 dark:bg-yellow-950/40 border border-yellow-200 dark:border-yellow-900 rounded-md">
         <div class="flex">
           <div class="shrink-0">
             <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
@@ -79,7 +79,7 @@
             </svg>
           </div>
           <div class="ml-3">
-            <h3 class="text-sm font-medium text-yellow-800">
+            <h3 class="text-sm font-medium text-yellow-800 dark:text-yellow-200">
               {{ $t('share.serverNameRequired') }}
             </h3>
           </div>
@@ -92,7 +92,7 @@
           type="button"
           @click="handleSubmit"
           :disabled="!formData.instanceName.trim() || (instanceInfo && instanceInfo.type === 'unknown') || instanceStore.loading"
-          class="w-full flex justify-center py-4 px-6 border border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:from-gray-400 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100"
+          class="w-full flex justify-center py-4 px-6 border border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-card focus:ring-blue-500 disabled:from-gray-400 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100"
         >
           <span v-if="instanceStore.loading">{{ $t('common.loading') }}</span>
           <span v-else>🚀 {{ $t('share.postButton') }}</span>
@@ -103,12 +103,12 @@
         <!-- Instance Name Input with Dropdown -->
         <div>
           <div class="flex items-baseline justify-between mb-2">
-            <label for="instance-name" class="block text-sm font-medium text-gray-700">
+            <label for="instance-name" class="block text-sm font-medium text-body">
               {{ $t('share.instanceName') }}
             </label>
             <button
               type="button"
-              class="inline-flex items-center text-xs text-blue-600 hover:text-blue-800 hover:underline"
+              class="inline-flex items-center text-xs text-link hover:text-link-hover hover:underline"
               aria-haspopup="dialog"
               @click="servicesDialog?.open()"
             >
@@ -123,10 +123,10 @@
             <select
               v-model="selectedPresetInstance"
               @change="handlePresetSelection"
-              class="w-full px-3 py-2 mb-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50"
+              class="w-full px-3 py-2 mb-2 border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-muted"
             >
               <option value="">{{ $t('share.dropdownLabel') }}</option>
-              <option v-if="rememberedServer" :value="rememberedServer" class="font-semibold bg-blue-50">
+              <option v-if="rememberedServer" :value="rememberedServer" class="font-semibold bg-blue-50 dark:bg-blue-950">
                 {{ rememberedServer }} ({{ $t('share.previouslyUsed') }})
               </option>
               <option value="mastodon.social">mastodon.social (Mastodon)</option>
@@ -152,7 +152,7 @@
               spellcheck="false"
               enterkeyhint="go"
               :placeholder="dynamicPlaceholder"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              class="w-full px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               :class="{ 'pr-10': instanceInfo && instanceInfo.type !== 'unknown' }"
               @input="handleInstanceChange"
               @focus="handleInputFocus"
@@ -176,20 +176,20 @@
               v-if="instanceInfo.config?.icon"
               :src="instanceInfo.config.icon"
               :alt="instanceInfo.type"
-              class="w-6 h-6 mr-2"
+              class="w-6 h-6 mr-2 logo"
               @error="handleImageError"
             />
-            <span class="text-sm font-medium text-gray-700">
+            <span class="text-sm font-medium text-body">
               {{ $t('share.instanceType') }}: {{ instanceInfo.type }}
             </span>
             <!-- The type the API detected, when we have no share page for it -->
-            <span v-if="instanceInfo.type === 'unknown' && instanceInfo.detectedType" class="text-xs text-gray-400 ml-2">
+            <span v-if="instanceInfo.type === 'unknown' && instanceInfo.detectedType" class="text-xs text-faint ml-2">
               ({{ instanceInfo.detectedType }})
             </span>
           </div>
 
           <!-- Unified Error Display -->
-          <div v-if="shouldShowErrorMessage" class="mt-2 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+          <div v-if="shouldShowErrorMessage" class="mt-2 p-4 bg-yellow-50 dark:bg-yellow-950/40 border border-yellow-200 dark:border-yellow-900 rounded-md">
             <div class="flex">
               <div class="shrink-0">
                 <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
@@ -197,7 +197,7 @@
                 </svg>
               </div>
               <div class="ml-3">
-                <h3 class="text-sm font-medium text-yellow-800">
+                <h3 class="text-sm font-medium text-yellow-800 dark:text-yellow-200">
                   {{ getErrorMessage }}
                 </h3>
               </div>
@@ -205,14 +205,14 @@
           </div>
 
           <!-- Error Display (moved to unified section above) -->
-          <!-- <div v-if="instanceStore.error" class="mt-2 text-sm text-red-600">
+          <!-- <div v-if="instanceStore.error" class="mt-2 text-sm text-red-600 dark:text-red-400">
             {{ instanceStore.error }}
           </div> -->
         </div>
 
         <!-- Post Text -->
         <div v-if="canUseParam('text')">
-          <label for="post-text" class="block text-sm font-medium text-gray-700 mb-2">
+          <label for="post-text" class="block text-sm font-medium text-body mb-2">
             {{ $t('share.postText') }}
           </label>
           <textarea
@@ -220,13 +220,13 @@
             v-model="formData.text"
             rows="4"
             :placeholder="$t('share.postTextPlaceholder')"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            class="w-full px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           ></textarea>
         </div>
 
         <!-- URL -->
         <div v-if="canUseParam('url')">
-          <label for="post-url" class="block text-sm font-medium text-gray-700 mb-2">
+          <label for="post-url" class="block text-sm font-medium text-body mb-2">
             {{ $t('share.postUrl') }}
           </label>
           <input
@@ -234,13 +234,13 @@
             v-model="formData.url"
             type="url"
             :placeholder="$t('share.postUrlPlaceholder')"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            class="w-full px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           />
         </div>
 
         <!-- Hashtag -->
         <div v-if="canUseParam('hashtag')">
-          <label for="hashtag" class="block text-sm font-medium text-gray-700 mb-2">
+          <label for="hashtag" class="block text-sm font-medium text-body mb-2">
             {{ $t('share.hashtag') }}
           </label>
           <input
@@ -248,19 +248,19 @@
             v-model="formData.hashtag"
             type="text"
             :placeholder="$t('share.hashtagPlaceholder')"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            class="w-full px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           />
         </div>
 
         <!-- Visibility -->
         <div v-if="canUseParam('visibility') && availableVisibility.length > 0">
-          <label for="visibility" class="block text-sm font-medium text-gray-700 mb-2">
+          <label for="visibility" class="block text-sm font-medium text-body mb-2">
             {{ $t('share.visibility') }}
           </label>
           <select
             id="visibility"
             v-model="formData.visibility"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            class="w-full px-3 py-2 bg-card border border-input rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option
               v-for="option in availableVisibility"
@@ -277,7 +277,7 @@
           <button
             type="submit"
             :disabled="!formData.instanceName.trim() || (instanceInfo && instanceInfo.type === 'unknown') || instanceStore.loading"
-            class="w-full flex justify-center py-4 px-6 border border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:from-gray-400 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100"
+            class="w-full flex justify-center py-4 px-6 border border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-card focus:ring-blue-500 disabled:from-gray-400 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100"
           >
             <span v-if="instanceStore.loading">{{ $t('common.loading') }}</span>
             <span v-else>🚀 {{ $t('share.postButton') }}</span>
@@ -292,7 +292,7 @@
         <div v-if="canShareNatively && (formData.text.trim() || formData.url.trim())">
           <button
             type="button"
-            class="w-full flex justify-center items-center py-3 px-6 border border-gray-300 rounded-lg text-base font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+            class="w-full flex justify-center items-center py-3 px-6 border border-input rounded-lg text-base font-medium text-body bg-card hover:bg-muted focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-card focus:ring-blue-500 transition-colors"
             @click="shareWithOtherApps"
           >
             <ArrowUpOnSquareIcon class="h-5 w-5 mr-2" aria-hidden="true" />
@@ -308,7 +308,7 @@
     <div v-if="rememberedServer" class="mt-8 text-center">
       <button
         @click="clearServerHistory"
-        class="text-sm text-gray-500 hover:text-red-600 underline transition-colors"
+        class="text-sm text-subtle hover:text-red-600 dark:hover:text-red-400 underline transition-colors"
       >
         {{ $t('share.clearHistory') }}
       </button>

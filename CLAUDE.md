@@ -14,6 +14,13 @@ AnyPost（https://anypost.dev）のフロントエンド。Mastodon・Misskey �
 - インフラの非公開の情報（マニフェストのリポジトリ名・パス、クラスタの内部の名前や IP）をコード・docs・コミットメッセージ・PR に書かない。
   ワークフローで要るものはシークレットに置く（Actions のログも公開される）
 
+## 画面の色（ダークモード）
+
+- 面・文字・枠の色は `src/assets/tailwind.css` のトークン（`bg-card`・`text-foreground`・`border-border` など）で書く。
+  `bg-white`・`text-gray-900` を直書きすると、ダークのときだけ白い面や読めない文字が出る
+- 他のサービスのロゴの `<img>` には `logo` を付ける（ダークのとき白い台に載る。黒一色のロゴが見えなくなるため）
+- テーマの仕組みは `src/utils/theme.js`（既定は OS の設定に従う。保存は localStorage）
+
 ## コマンド
 
 - `npm run dev` - 開発サーバー（Vite）

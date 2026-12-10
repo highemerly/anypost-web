@@ -20,6 +20,7 @@
     "product": "Product",
     "legal": "Legal",
     "language": "Language",
+    "theme": "Theme",
     "description": "AnyPost.dev is a service that allows you to share content to various social media platforms worldwide from a single link placed on blogs and other sites. Supports mastodon, misskey, pleroma, X, facebook, and more. The rights to logos of other services belong to their respective rights holders.",
     "licenseLink": "See \"License & Attribution\" on the Services page for details."
   },
@@ -284,6 +285,12 @@
     "switch": "Switch Language",
     "japanese": "日本語",
     "english": "English"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Use system setting"
   },
   "common": {
     "loading": "Loading...",

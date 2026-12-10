@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <!-- Both themes. Which one is chosen in the theme script at the end of <head> (src/utils/theme.js) -->
+    <meta name="color-scheme" content="light dark">
 
     <!--
       RUM (next-rum). /_n-rum/ never reaches this nginx in production: the routing in front of it
@@ -38,7 +40,8 @@
       Icons and the PWA manifest. The images are in public/ (sources and how to regenerate them:
       docs/development.md). The manifest makes AnyPost installable ("Add to Home screen"), and on
       Android the installed app shows up in the share menu (share_target -> /share).
-      theme-color matches the white header.
+      theme-color matches the header. It is the light one; in dark mode the theme script that Vite
+      puts at the end of <head> (vite.config.mjs, src/utils/theme.js) switches it.
     -->
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* dark: は <html class="dark"> のとき効く（OS の設定ではなく、選んだテーマに従う。src/utils/theme.js） */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
 
@@ -8,6 +11,70 @@
   --color-primary-500: #3b82f6;
   --color-primary-600: #2563eb;
   --color-primary-700: #1d4ed8;
+}
+
+/*
+  色のトークン。面・文字・枠の色はこれを使い、bg-card や text-foreground を直書きしない
+  （直書きするとダークで白い面や読めない文字が出る）。値は下の :root（ライト）と .dark で切り替える。
+  ライトの値は以前の直書きの色そのまま（コメントは Tailwind の色名）。
+
+  直書きのままでよいもの: 青のボタン（bg-blue-600 text-white）・フォーカスの輪（ring-blue-500）・
+  トップのグラデーションなど、どちらのテーマでも同じ見た目でよいもの。
+  色付きの注意書き（青・黄・緑・赤の淡い面）は数が少ないので、直書きに dark: を添えている。
+*/
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-track: var(--track);
+  --color-raised: var(--raised);
+  --color-foreground: var(--foreground);
+  --color-body: var(--body);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+}
+
+:root {
+  --background: oklch(98.5% 0.002 247.839);       /* gray-50: ページの地 */
+  --card: #fff;                                    /* white: ヘッダー・フッター・カード・ダイアログ */
+  --muted: oklch(98.5% 0.002 247.839);             /* gray-50: カードの中の淡い面・行のホバー */
+  --accent: oklch(96.7% 0.003 264.542);            /* gray-100: 強めのホバー・選択中 */
+  --track: oklch(92.8% 0.006 264.531);             /* gray-200: タブの溝・進捗バーの溝 */
+  --raised: #fff;                                  /* white: 溝の上で選ばれているタブ */
+  --foreground: oklch(21% 0.034 264.665);          /* gray-900: 見出し・強い文字 */
+  --body: oklch(37.3% 0.034 259.733);              /* gray-700: 本文・ラベル */
+  --muted-foreground: oklch(44.6% 0.03 256.802);   /* gray-600: 説明文 */
+  --subtle: oklch(55.1% 0.027 264.364);            /* gray-500: 補足・注記 */
+  --faint: oklch(70.7% 0.022 261.325);             /* gray-400: プレースホルダー・最も弱い文字 */
+  --border: oklch(92.8% 0.006 264.531);            /* gray-200: 区切り線・カードの枠 */
+  --input: oklch(87.2% 0.01 258.338);              /* gray-300: 入力欄の枠 */
+  --link: oklch(54.6% 0.245 262.881);              /* blue-600 */
+  --link-hover: oklch(42.4% 0.199 265.638);        /* blue-800 */
+}
+
+/* 面は奥ほど暗く（background < card < muted < accent）、文字は弱いほど暗くする */
+.dark {
+  --background: oklch(13% 0.028 261.692);         /* gray-950 */
+  --card: oklch(21% 0.034 264.665);                /* gray-900（THEME_COLORS.dark と合わせる） */
+  --muted: oklch(27.8% 0.033 256.848);             /* gray-800 */
+  --accent: oklch(37.3% 0.034 259.733);            /* gray-700 */
+  --track: oklch(27.8% 0.033 256.848);             /* gray-800: 地（gray-950）とカード（gray-900）から見分けられる明るさ */
+  --raised: oklch(44.6% 0.03 256.802);             /* gray-600: 選ばれているタブは溝より明るく */
+  --foreground: oklch(98.5% 0.002 247.839);        /* gray-50 */
+  --body: oklch(92.8% 0.006 264.531);              /* gray-200 */
+  --muted-foreground: oklch(87.2% 0.01 258.338);   /* gray-300 */
+  --subtle: oklch(70.7% 0.022 261.325);            /* gray-400 */
+  --faint: oklch(55.1% 0.027 264.364);             /* gray-500 */
+  --border: oklch(27.8% 0.033 256.848);            /* gray-800 */
+  --input: oklch(44.6% 0.03 256.802);              /* gray-600 */
+  --link: oklch(70.7% 0.165 254.624);              /* blue-400: blue-600 は暗い面の上で読みにくい */
+  --link-hover: oklch(80.9% 0.105 251.813);        /* blue-300 */
 }
 
 /*
@@ -24,14 +91,14 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-border, currentcolor);
   }
 
   /* v4 はプレースホルダーを文字色の50%、ボタンのカーソルを default に変えた。v3 の見た目と操作感を保つ
      （https://tailwindcss.com/docs/upgrade-guide#preflight-changes） */
   input::placeholder,
   textarea::placeholder {
-    color: var(--color-gray-400);
+    color: var(--color-faint);
   }
 
   button:not(:disabled),
@@ -41,18 +108,18 @@
 }
 
 @utility prose {
-  @apply text-gray-700 leading-7;
+  @apply text-body leading-7;
 
   & h1 {
-    @apply text-3xl font-bold text-gray-900 mb-6;
+    @apply text-3xl font-bold text-foreground mb-6;
   }
 
   & h2 {
-    @apply text-2xl font-semibold text-gray-900 mt-8 mb-4;
+    @apply text-2xl font-semibold text-foreground mt-8 mb-4;
   }
 
   & h3 {
-    @apply text-xl font-medium text-gray-900 mt-6 mb-3;
+    @apply text-xl font-medium text-foreground mt-6 mb-3;
   }
 
   & p {
@@ -68,17 +135,17 @@
   }
 
   & strong {
-    @apply font-semibold text-gray-900;
+    @apply font-semibold text-foreground;
   }
 
   & .lead {
-    @apply text-lg text-gray-600 mb-6;
+    @apply text-lg text-muted-foreground mb-6;
   }
 }
 
 @utility lead {
   .prose & {
-    @apply text-lg text-gray-600 mb-6;
+    @apply text-lg text-muted-foreground mb-6;
   }
 }
 
@@ -90,6 +157,20 @@
 @layer base {
   html {
     font-family: 'Inter Variable', system-ui, sans-serif;
+  }
+}
+
+/*
+  他のサービスのロゴの台。ロゴには黒一色のもの（X・Threads・Lemmy など）があり、ダークの面では見えなくなる。
+  ロゴの色は変えられない（ブランドの規定）ので、ダークのときだけ白い角丸の台に載せる。
+  台は外側に影で広げる。padding にすると画像が縮むうえ、% の padding は画像ではなく入れ物の幅に対する割合で、
+  広い入れ物（ダイアログ・ライセンス欄）では画像が消えて白い四角だけになる
+*/
+@utility logo {
+  .dark & {
+    background-color: #fff;
+    border-radius: 0.25rem;
+    box-shadow: 0 0 0 3px #fff;
   }
 }
 
