@@ -100,3 +100,14 @@ test('manifest and icons are served', async ({ page, request }) => {
     expect(r.status(), path).toBe(200)
   }
 })
+
+// 言語のプルダウンの矢印は、プルダウンの中に収まる。フッターでは列の幅いっぱいの箱に入るので、
+// 箱の右端に置くとはみ出していた
+test('the language menus keep their arrows inside', async ({ page }) => {
+  await page.goto('/')
+  for (const where of ['header', 'footer']) {
+    const select = await page.locator(`${where} select`).boundingBox()
+    const arrow = await page.locator(`${where} select + div svg`).boundingBox()
+    expect(arrow.x + arrow.width, where).toBeLessThanOrEqual(select.x + select.width)
+  }
+})
