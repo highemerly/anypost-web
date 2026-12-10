@@ -131,6 +131,26 @@ test('the icon bar shows the icons you pick', async ({ page }) => {
   await expect(code).not.toHaveValue(/M18\.244 2\.25/)
 })
 
+// 作者名の表示が要るロゴ（Misskey・Lemmy・Pleroma）は、選んだときだけコードの先頭にコメントで入る。
+// 色を変えられない Facebook・WhatsApp は既定に入れない。ロゴの組には商標の注意書きがある
+test('the logo buttons credit the logos that need it', async ({ page }) => {
+  await page.goto('/howto#button')
+  await expect(page.getByText('The logos are trademarks of their services.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'License & Attribution', exact: true })).toHaveAttribute('href', '/services#license')
+
+  await page.getByRole('radio').filter({ hasText: 'Pink Parade' }).click()
+  const code = page.locator('#button-code')
+  await expect(code).toHaveValue(/^<!-- Misskey logo by Misskey Project, CC BY-SA 4\.0 \(https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/\) -->\n<div/)
+  for (const name of ['Facebook', 'WhatsApp']) {
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'false')
+  }
+
+  await page.getByRole('button', { name: 'Misskey', exact: true }).click()
+  await expect(code).not.toHaveValue(/<!--/)
+  await page.getByRole('button', { name: 'Lemmy', exact: true }).click()
+  await expect(code).toHaveValue(/^<!-- Lemmy logo by Andy Cuccaro, CC BY-SA 4\.0/)
+})
+
 // ブックマークレットは1つ。サーバー名を入れると、そのサーバーへ自動で進む形（i=...&a=1）になる
 test('the bookmarklet adds the server only when one is entered', async ({ page }) => {
   await page.goto('/howto#bookmarklet')

@@ -205,6 +205,18 @@
             <div role="radiogroup" :aria-label="$t('howto.website.designSelection')" class="space-y-4">
               <div v-for="group in DESIGN_GROUPS" :key="group.key">
                 <p class="mb-2 text-xs font-medium text-gray-500">{{ $t(`howto.website.groups.${group.key}`) }}</p>
+                <!-- The logos are other services' trademarks: say what they may be used for -->
+                <i18n-t
+                  v-if="group.key === 'logos'"
+                  keypath="howto.website.logosNote"
+                  tag="p"
+                  class="-mt-1 mb-2 text-xs text-gray-500"
+                  scope="global"
+                >
+                  <template #link>
+                    <router-link to="/services#license" class="text-blue-600 underline underline-offset-2 hover:text-blue-800">{{ $t('services.license.title') }}</router-link>
+                  </template>
+                </i18n-t>
                 <div class="grid grid-cols-1 gap-2">
                   <!--
                     One box per design. The top is the radio (name and preview); the selected design's
@@ -490,7 +502,7 @@ const DESIGNS = {
   // The standard blue, with the supported services' names scrolling under "Share" (the names are
   // written into the HTML; a CSS animation moves through them)
   serviceNames: (host, label) =>
-    `<style>@keyframes anypost-rot{0%,6%{transform:translateY(0)}7.7%,13.7%{transform:translateY(-14px)}15.4%,21.4%{transform:translateY(-28px)}23.1%,29.1%{transform:translateY(-42px)}30.8%,36.8%{transform:translateY(-56px)}38.5%,44.5%{transform:translateY(-70px)}46.2%,52.2%{transform:translateY(-84px)}53.8%,59.8%{transform:translateY(-98px)}61.5%,67.5%{transform:translateY(-112px)}69.2%,75.2%{transform:translateY(-126px)}76.9%,82.9%{transform:translateY(-140px)}84.6%,90.6%{transform:translateY(-154px)}92.3%,98.3%{transform:translateY(-168px)}100%{transform:translateY(-182px)}}</style><div style="background: #357AFF; min-width: 130px; white-space: nowrap; height: 48px; display: inline-block; padding: 6px; margin: 4px 3px; border-radius: 5px; text-align: center; font-family: Avenir, Helvetica,Arial,sans-serif;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; justify-content: center; height: 100%;"><div style="font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1.1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px; vertical-align: middle;"><path fill-rule="evenodd" d="M11.47 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1-1.06 1.06l-3.22-3.22V16.5a.75.75 0 0 1-1.5 0V4.81L8.03 8.03a.75.75 0 0 1-1.06-1.06l4.5-4.5ZM3 15.75a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd"/></svg>${label}</div><div style="font-size: 11px; opacity: 0.95; display: flex; align-items: center; justify-content: center; margin-top: 2px;">→&nbsp;<span style="display: inline-block; height: 14px; overflow: hidden; vertical-align: bottom;"><span style="display: block; animation: anypost-rot 26s infinite;"><span style="display: block; height: 14px; line-height: 14px;">Mastodon</span><span style="display: block; height: 14px; line-height: 14px;">WhatsApp</span><span style="display: block; height: 14px; line-height: 14px;">X</span><span style="display: block; height: 14px; line-height: 14px;">Threads</span><span style="display: block; height: 14px; line-height: 14px;">Misskey</span><span style="display: block; height: 14px; line-height: 14px;">Reddit</span><span style="display: block; height: 14px; line-height: 14px;">Facebook</span><span style="display: block; height: 14px; line-height: 14px;">Pleroma</span><span style="display: block; height: 14px; line-height: 14px;">Telegram</span><span style="display: block; height: 14px; line-height: 14px;">Lemmy</span><span style="display: block; height: 14px; line-height: 14px;">LINE</span><span style="display: block; height: 14px; line-height: 14px;">Bluesky</span><span style="display: block; height: 14px; line-height: 14px;">diaspora</span><span style="display: block; height: 14px; line-height: 14px;">Mastodon</span></span></span></div></a></div>`,
+    `<style>@keyframes anypost-rot{0%,6%{transform:translateY(0)}7.7%,13.7%{transform:translateY(-14px)}15.4%,21.4%{transform:translateY(-28px)}23.1%,29.1%{transform:translateY(-42px)}30.8%,36.8%{transform:translateY(-56px)}38.5%,44.5%{transform:translateY(-70px)}46.2%,52.2%{transform:translateY(-84px)}53.8%,59.8%{transform:translateY(-98px)}61.5%,67.5%{transform:translateY(-112px)}69.2%,75.2%{transform:translateY(-126px)}76.9%,82.9%{transform:translateY(-140px)}84.6%,90.6%{transform:translateY(-154px)}92.3%,98.3%{transform:translateY(-168px)}100%{transform:translateY(-182px)}}</style><div style="background: #357AFF; min-width: 130px; white-space: nowrap; height: 45px; display: inline-block; padding: 6px; margin: 4px 3px; border-radius: 5px; text-align: center; font-family: Avenir, Helvetica,Arial,sans-serif;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; justify-content: center; height: 100%;"><div style="font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1.1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px; vertical-align: middle;"><path fill-rule="evenodd" d="M11.47 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1-1.06 1.06l-3.22-3.22V16.5a.75.75 0 0 1-1.5 0V4.81L8.03 8.03a.75.75 0 0 1-1.06-1.06l4.5-4.5ZM3 15.75a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd"/></svg>${label}</div><div style="font-size: 11px; opacity: 0.95; display: flex; align-items: center; justify-content: center; margin-top: 2px;">→&nbsp;<span style="display: inline-block; height: 14px; overflow: hidden; vertical-align: bottom;"><span style="display: block; animation: anypost-rot 26s infinite;"><span style="display: block; height: 14px; line-height: 14px;">Mastodon</span><span style="display: block; height: 14px; line-height: 14px;">WhatsApp</span><span style="display: block; height: 14px; line-height: 14px;">X</span><span style="display: block; height: 14px; line-height: 14px;">Threads</span><span style="display: block; height: 14px; line-height: 14px;">Misskey</span><span style="display: block; height: 14px; line-height: 14px;">Reddit</span><span style="display: block; height: 14px; line-height: 14px;">Facebook</span><span style="display: block; height: 14px; line-height: 14px;">Pleroma</span><span style="display: block; height: 14px; line-height: 14px;">Telegram</span><span style="display: block; height: 14px; line-height: 14px;">Lemmy</span><span style="display: block; height: 14px; line-height: 14px;">LINE</span><span style="display: block; height: 14px; line-height: 14px;">Bluesky</span><span style="display: block; height: 14px; line-height: 14px;">diaspora</span><span style="display: block; height: 14px; line-height: 14px;">Mastodon</span></span></span></div></a></div>`,
   orange: (host, label) =>
     `<div style="background: linear-gradient(45deg, #ed8936 0%, #f56500 100%); min-width: 125px; white-space: nowrap; height: 44px; display: inline-block; padding: 6px; margin: 4px 6px; border-radius: 12px; text-align: center; box-shadow: 0 3px 10px rgba(237, 137, 54, 0.4); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; justify-content: center; height: 100%;"><div style="font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 1px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px; vertical-align: middle;"><path fill-rule="evenodd" d="M11.47 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1-1.06 1.06l-3.22-3.22V16.5a.75.75 0 0 1-1.5 0V4.81L8.03 8.03a.75.75 0 0 1-1.06-1.06l4.5-4.5ZM3 15.75a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd"/></svg>${label}</div><div style="font-size: 10px; opacity: 0.95;">anypost.dev</div></a></div>`,
   compact: (host, label) =>
@@ -504,18 +516,21 @@ const DESIGNS = {
     const icons = iconSvgs(keys, 13, '#ffffff')
     return `<div style="background: #1a202c; min-width: 100px; white-space: nowrap; height: 44px; display: inline-block; padding: 4px 4px; margin: 4px 6px; border-radius: 8px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%;"><div style="font-size: 11px; font-weight: 600; margin-bottom: 2px;">${label}</div><div style="display: flex; align-items: center; justify-content: center; gap: 5px;">${icons}<span style="font-size: 13px; font-weight: 700; color: #ffffff; margin-left: 1px;">+</span></div></a></div>`
   },
-  // A share icon and then the service icons, in one row, with no text
+  // A share icon and then the service icons, in one row, with no text. No min-width: as wide as the
+  // icons, so a bar with two icons is short
   iconBar: (host, label, keys) => {
     const icons = iconSvgs(keys, 14, '#ffffff')
-    return `<div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-width: 222px; white-space: nowrap; height: 38px; display: inline-block; padding: 4px 12px; margin: 4px 6px; border-radius: 20px; text-align: center; box-shadow: 0 3px 12px rgba(240, 147, 251, 0.4); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%;"><svg width="14" height="14" fill="none" stroke="#ffffff" viewBox="0 0 24 24" style="vertical-align: middle;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>${icons}</a></div>`
+    return `<div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); white-space: nowrap; height: 38px; display: inline-block; padding: 4px 24px; margin: 4px 6px; border-radius: 20px; text-align: center; box-shadow: 0 3px 12px rgba(240, 147, 251, 0.4); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box;"><a href="${host}/share" onclick="window.open(this.href+'?s='+location.href+'&t='+document.title, '', 'width=500,height=750'); return false;" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%;"><svg width="14" height="14" fill="none" stroke="#ffffff" viewBox="0 0 24 24" style="vertical-align: middle;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>${icons}</a></div>`
   }
 }
 
 // Picked icons. Light and dark share one list; the bar has its own.
 const ICON_LIST_OF = { iconsLight: 'icons', iconsDark: 'icons', iconBar: 'iconBar' }
+// Not Facebook, WhatsApp or LINE by default: their brand rules forbid recoloring their logos, and
+// these buttons draw every logo in one color. They stay in the choices.
 const pickedIcons = ref({
   icons: ['mastodon', 'misskey', 'pleroma'],
-  iconBar: ['x', 'mastodon', 'facebook', 'bluesky', 'threads', 'whatsapp']
+  iconBar: ['x', 'mastodon', 'misskey', 'bluesky', 'threads', 'telegram']
 })
 
 // Tap to add one at the end, tap again to take it off (at least one stays)
@@ -526,10 +541,18 @@ const togglePickedIcon = (list, key) => {
   else if (keys.length > 1) keys.splice(i, 1)
 }
 
+// Credits for the picked logos that need one (see shareButtonIcons.js), as HTML comments before the button
+const ICON_CREDITS = Object.fromEntries(SHARE_BUTTON_ICONS.filter((icon) => icon.credit).map((icon) => [icon.key, icon.credit]))
+const creditComments = (keys) =>
+  keys
+    .filter((key) => ICON_CREDITS[key])
+    .map((key) => `<!-- ${ICON_CREDITS[key]} -->\n`)
+    .join('')
+
 const designCode = (key) => {
   const label = LABEL_OF[key] ? escapeHtml(labelOf(LABEL_OF[key])) : ''
-  const list = ICON_LIST_OF[key]
-  return DESIGNS[key](currentHost.value, label, list ? pickedIcons.value[list] : [])
+  const keys = ICON_LIST_OF[key] ? pickedIcons.value[ICON_LIST_OF[key]] : []
+  return creditComments(keys) + DESIGNS[key](currentHost.value, label, keys)
 }
 
 const selectedDesign = ref('standard')
