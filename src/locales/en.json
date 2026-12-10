@@ -109,16 +109,16 @@
   },
   "howto": {
     "title": "How to Use",
-    "question": "How do you want to use it?",
     "tabs": {
       "share": {
         "label": "Share a page",
-        "description": "Post the page you are viewing in a few taps. Pick the way you like."
+        "description": "Post the page you are viewing to {services} in a few taps."
       },
       "embed": {
         "label": "Add a button to your site",
-        "description": "Put a share button on your blog or site so that your visitors can post. Pick the way you like to set it up."
-      }
+        "description": "Put a share button on your blog or site so that your visitors can post to {services}."
+      },
+      "servicesLink": "Mastodon, Misskey and more"
     },
     "thisDevice": "Recommended",
     "phases": {
@@ -139,7 +139,7 @@
         "summary": "Every browser, on a PC or a phone"
       },
       "button": {
-        "title": "Add a ready-made button",
+        "title": "Use a ready-made button",
         "summary": "Pick a design and paste the code"
       },
       "link": {

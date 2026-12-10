@@ -3,7 +3,7 @@ import { test, expect } from './fixtures.mjs'
 // 使い方のページ。「ページを共有する」「サイトにボタンを置く」のタブで分け、各タブの方法は1行ずつの一覧。
 // スマホでも、最初の画面にタブとそのタブの方法が全部入ること
 const SHARE_ROWS = ['iOS Shortcut', 'Android share menu', 'Bookmarklet']
-const EMBED_ROWS = ['Add a ready-made button', 'Make your own button']
+const EMBED_ROWS = ['Use a ready-made button', 'Make your own button']
 
 const row = (page, name) => page.getByRole('button', { name: new RegExp(`^${name.replace(/[/]/g, '\\/')}`) })
 
@@ -57,10 +57,10 @@ test('the try-it button says you can paste a URL or text', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Try It Now' })).toHaveAttribute('href', '/share')
 })
 
-// 対応サービスは、タブの説明文の横の小さなリンクから、共有ページと同じポップアップで見られる（ページは移らない）
+// 対応サービスは、タブの説明文の中の「Mastodon や Misskey など」から、共有ページと同じポップアップで見られる（ページは移らない）
 test('the supported services open in a dialog', async ({ page }) => {
   await page.goto('/howto')
-  await page.getByRole('button', { name: 'list of supported services' }).click()
+  await page.getByRole('link', { name: 'Mastodon, Misskey and more' }).click()
   const dialog = page.getByRole('dialog', { name: 'Supported Services' })
   await expect(dialog.getByText('Mastodon')).toBeVisible()
   await expect(page).toHaveURL(/\/howto$/)
